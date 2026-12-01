@@ -1,0 +1,553 @@
+{
+ "generated_at": "2026-11-30T23:57:43+00:00",
+ "source": "live",
+ "boards_total": 71,
+ "boards_failed": [],
+ "count": 68,
+ "jobs": [
+  {
+   "company": "VAST Data",
+   "title": "QA Performance Engineer",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/qa-performance-engineer/99.A1F",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "VAST Data",
+   "title": "QA Performance Engineer",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/qa-performance-engineer/99.A1F-17.10C",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "VAST Data",
+   "title": "QA Automation Engineer",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/qa-automation-engineer/A6.31F",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "VAST Data",
+   "title": "QA Automation Engineer",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/qa-automation-engineer/96.619",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "VAST Data",
+   "title": "Graduate QA Automation Engineer",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/graduate-qa-automation-engineer/8F.946",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "VAST Data",
+   "title": "Customer Support Engineer",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/customer-support-engineer/96.61C",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Upwind",
+   "title": "Technical Support Engineer- Student",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/upwind/49.004/technical-support-engineer--student/93.57F",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Upwind",
+   "title": "Technical Support Engineer",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/upwind/49.004/technical-support-engineer/68.47E",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Upwind",
+   "title": "Cloud Monitoring Engineer (Student Position)",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/upwind/49.004/cloud-monitoring-engineer-student-position/63.053",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "ThetaRay",
+   "title": "BI & Data Analyst Student",
+   "category": "AI/Data",
+   "city": "Hod HaSharon",
+   "url": "https://www.comeet.com/jobs/thetaray/72.00F/bi--data-analyst-student/3F.475",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Team8",
+   "title": "Team8 Cyber Stealth Startup - AI Engineer (Entry-level)",
+   "category": "AI/Data",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/team8/61.003/team8-cyber-stealth-startup---ai-engineer/3E.578",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "SuperPlay",
+   "title": "AI Art Specialisit (Entry-level)",
+   "category": "AI/Data",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/superplay/28.003/ai-art-specialisit/08.47D",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "SentinelOne",
+   "title": "IT Infrastructure Automation Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://www.sentinelone.com/jobs/?gh_jid=8204712003",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Papaya Gaming",
+   "title": "Customer Support Agent (Native-Level English)",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/papayagaming/46.00B/customer-support-agent-native-level-english/D4.474",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "NVIDIA",
+   "title": "VLSI Design Automation Software Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/VLSI-Design-Automation-Software-Engineer_JR2027412",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "NVIDIA",
+   "title": "SoC Clocks Design Automation Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Tel-Aviv/SoC-Clocks-Design-Automation-Engineer_JR2029866",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "NVIDIA",
+   "title": "DevOps and Automation Engineer – ICPE",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/DevOps-and-Automation-Engineer---ICPE_JR2025436-1",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "NVIDIA",
+   "title": "CL QA Test Engineer and Lab Infrastructure Owner",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/CL-QA-Test-Engineer-and-Lab-Infrastructure-Owner_JR2024409",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Motorolasolutions",
+   "title": "QA Automation Test Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Tel-Aviv-Israel-ZIL87/QA-Engineer_R62424",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Marvell",
+   "title": "AI research intern",
+   "category": "AI/Data",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-research-intern_2605267",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Kelatechnologies",
+   "title": "Support Engineer (NOC / Tier 1)",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/support-engineer-noc--tier-1/81.A6C",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Kelatechnologies",
+   "title": "QA Automation Engineer",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/qa-automation-engineer/57.47D",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Kelatechnologies",
+   "title": "Machine Learning Developer (Entry-level)",
+   "category": "AI/Data",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/machine-learning-developer/A0.866",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "KLA",
+   "title": "Customer Support Engineer",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://kla.wd1.myworkdayjobs.com/Search/job/Kiryat-Gat-Israel/Customer-Support-Engineer_2644139-1",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "KLA",
+   "title": "Customer Support Engineer",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://kla.wd1.myworkdayjobs.com/Search/job/Kiryat-Gat-Israel/Customer-Support-Engineer_2640182-1",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "JFrog",
+   "title": "Developer Support Engineer - Netanya",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://join.jfrog.com/job/?job=8264438&gh_jid=8264438",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Island",
+   "title": "Product Support Engineer",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://job-boards.greenhouse.io/island/jobs/4408367009",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Intel",
+   "title": "System Engineering student for Intel Kiryat Gat",
+   "category": "Backend/SW",
+   "city": "Kiryat Gat",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/System-Engineering-student-for-Intel-Kiryat-Gat_JR0289113",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Insightec",
+   "title": "Software QA Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://www.comeet.com/jobs/insightec/4A.004/software-qa-engineer/66.574",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "InManage",
+   "title": "QA (Entry-level)",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/inmanage/B7.006/qa/C6.458",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "InManage",
+   "title": "Junior React Developer",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/inmanage/B7.006/junior-react-developer/47.576",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "InManage",
+   "title": "Junior QA",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/inmanage/B7.006/junior-qa/24.568",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "InManage",
+   "title": "Junior IT",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/inmanage/B7.006/junior-it/76.B26",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "InManage",
+   "title": "Junior Backend Developer (PHP)",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/inmanage/B7.006/junior-backend-developer-php/A8.A20",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "InManage",
+   "title": "IT (Entry-level)",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/inmanage/B7.006/it/82.C34",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "DriveNets",
+   "title": "System Validation Engineer (Entry-level)",
+   "category": "QA/Automation",
+   "city": "Ra'anana",
+   "url": "https://www.comeet.com/jobs/drivenets/72.006/system-validation-engineer/8C.067",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "DriveNets",
+   "title": "System Architect (Entry-level)",
+   "category": "Other",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/drivenets/72.006/system-architect/CA.B64",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "DriveNets",
+   "title": "QA Engineer – Firmware Team",
+   "category": "QA/Automation",
+   "city": "Ra'anana",
+   "url": "https://www.comeet.com/jobs/drivenets/72.006/qa-engineer--firmware-team/96.57C",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "DriveNets",
+   "title": "QA E2E Engineer",
+   "category": "QA/Automation",
+   "city": "Ra'anana",
+   "url": "https://www.comeet.com/jobs/drivenets/72.006/qa-e2e-engineer/51.859",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "DriveNets",
+   "title": "QA / E2E engineer",
+   "category": "QA/Automation",
+   "city": "Ra'anana",
+   "url": "https://www.comeet.com/jobs/drivenets/72.006/qa--e2e-engineer/2C.F69",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Comm-IT",
+   "title": "NOC Analyst (Entry-level)",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://www.comeet.com/jobs/comm-it/76.008/noc-analyst/A0.578",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Cato Networks",
+   "title": "Network Automation Engineer",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.catonetworks.com/careers/careers-post/4363008101?gh_jid=4363008101",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Cato Networks",
+   "title": "IT Support Specialist",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.catonetworks.com/careers/careers-post/4832252101?gh_jid=4832252101",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Cato Networks",
+   "title": "Automation Engineer - Networking",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.catonetworks.com/careers/careers-post/5041073101?gh_jid=5041073101",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Cato Networks",
+   "title": "Agentic AI Engineer - Product Support",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.catonetworks.com/careers/careers-post/4951235101?gh_jid=4951235101",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "BioCatch",
+   "title": "AI & Software Infra Engineer (Entry-level)",
+   "category": "AI/Data",
+   "city": "Israel",
+   "url": "https://www.comeet.com/jobs/biocatch/03.00E/ai--software-infra-engineer/29.477",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Augury",
+   "title": "Hardware Validation & Automation Student",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.augury.com/careers/8929757002?gh_jid=8929757002",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Validation Engineer (Software QA Engineer)",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Validation-Engineer_R2517856",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Software Validation Engineer (QA Engineer)",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Software-Validation-Engineer--QA-Engineer-_R2630240",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Junior Systems Engineer",
+   "category": "Backend/SW",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Junior-Systems-Engineer_R2633147",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Global Product Support (GPS) Engineer",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Global-Product-Support--GPS--Engineer_R2634007",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Customer support technician Migdal Haemek",
+   "category": "Support/NOC",
+   "city": "Migdal HaEmek",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Mig-HaemekISR/Customer-support-technician_R2519332",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Customer Support Technician - Kiryat Gat",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Kiryat-GatISR/Customer-Support-Technician---Kiryat-Gat_R2610411",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Customer Support Technician",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Mig-HaemekISR/Customer-Support-Technician_R2623767",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Verification student",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10612746/verification-student",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Verification Student, Nitro Team",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10611002/verification-student-nitro-team",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "System Integration Student, SPIV team",
+   "category": "Other",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10597527/system-integration-student-spiv-team",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Software Development Student",
+   "category": "Backend/SW",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10558894/software-development-student",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Software Automation Student , Annapurna Labs",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10582178/software-automation-student-annapurna-labs",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "SW Automation Student, Annapurna Labs",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10503596/sw-automation-student-annapurna-labs",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Junior Verification Engineer",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10594276/junior-verification-engineer",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Junior Formal Verification Engineer, Annapurna Labs",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10579756/junior-formal-verification-engineer-annapurna-labs",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Chip Validation Software Student",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10594018/chip-validation-software-student",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "Associate Solutions Architect Internship 2027",
+   "category": "Other",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10581252/associate-solutions-architect-internship-2027",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "2027 Software Dev Engineer Intern - Tel-Aviv, Israel",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10592104/2027-software-dev-engineer-intern-tel-aviv-israel",
+   "first_seen": "2026-11-30"
+  },
+  {
+   "company": "Amazon",
+   "title": "2027 Software Dev Engineer Intern - Haifa, Israel",
+   "category": "Backend/SW",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10592105/2027-software-dev-engineer-intern-haifa-israel",
+   "first_seen": "2026-11-30"
+  }
+ ]
+}

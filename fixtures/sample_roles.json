@@ -1,0 +1,15 @@
+{
+ "note": "Made-up roles for offline tests and --fixture runs. Not real postings.",
+ "roles": [
+  {"company": "nvidia", "title": "Software Engineer Student", "location": "Yokneam, Israel", "url": "https://example.com/jobs/1"},
+  {"company": "wizinc", "title": "QA Automation Engineer", "location": "Tel Aviv, Israel", "url": "https://example.com/jobs/2"},
+  {"company": "intel", "title": "Senior QA Automation Engineer", "location": "Haifa, Israel", "url": "https://example.com/jobs/3"},
+  {"company": "taboola", "title": "NOC Engineer", "location": "Tel Aviv-Yafo, Israel", "url": "https://example.com/jobs/4"},
+  {"company": "amazon", "title": "Data Science Intern", "location": "Herzliya, Israel", "url": "https://example.com/jobs/5"},
+  {"company": "marvell", "title": "Marketing Intern", "location": "Petah Tikva, Israel", "url": "https://example.com/jobs/6"},
+  {"company": "snyk", "title": "Junior Backend Developer", "location": "London, UK", "url": "https://example.com/jobs/7"},
+  {"company": "altair-semi", "title": "Validation Engineer Student", "location": "Hod Hasharon, Israel", "url": "https://example.com/jobs/8"},
+  {"company": "jfrog", "title": "Technical Support Engineer", "location": "Netanya, Israel", "url": "https://example.com/jobs/9"},
+  {"company": "jfrog", "title": "Technical Support Engineer", "location": "Netanya, Israel", "url": "https://example.com/jobs/9"}
+ ]
+}

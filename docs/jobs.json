@@ -1,19 +1,64 @@
 {
- "generated_at": "2026-12-02T01:09:57+00:00",
+ "generated_at": "2026-12-03T06:12:29+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
   "intel: CalledProcessError",
-  "marvell: CalledProcessError",
-  "hp: CalledProcessError",
-  "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 49,
+ "count": 52,
  "jobs": [
+  {
+   "company": "Via",
+   "title": "Technical Support Specialist",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://job-boards.greenhouse.io/via/jobs/8966807002",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "company": "Motorolasolutions",
+   "title": "QA Automation Test Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Tel-Aviv-Israel-ZIL87/QA-Engineer_R62424",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "company": "Marvell",
+   "title": "AI research intern",
+   "category": "AI/Data",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-research-intern_2605267",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "company": "DriveNets",
+   "title": "QA E2E Engineer- ACO",
+   "category": "QA/Automation",
+   "city": "Ra'anana",
+   "url": "https://www.comeet.com/jobs/drivenets/72.006/qa-e2e-engineer--aco/51.859",
+   "first_seen": "2026-12-03"
+  },
   {
    "company": "Riskified",
    "title": "Junior Data Scientist",
@@ -128,14 +173,6 @@
   },
   {
    "company": "Kelatechnologies",
-   "title": "Support Engineer (NOC / Tier 1)",
-   "category": "Support/NOC",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/support-engineer-noc--tier-1/81.A6C",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Kelatechnologies",
    "title": "QA Automation Engineer",
    "category": "QA/Automation",
    "city": "Tel Aviv",
@@ -232,26 +269,10 @@
   },
   {
    "company": "DriveNets",
-   "title": "System Architect (Entry-level)",
-   "category": "Other",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/drivenets/72.006/system-architect/CA.B64",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "DriveNets",
    "title": "QA Engineer – Firmware Team",
    "category": "QA/Automation",
    "city": "Ra'anana",
    "url": "https://www.comeet.com/jobs/drivenets/72.006/qa-engineer--firmware-team/96.57C",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "DriveNets",
-   "title": "QA E2E Engineer",
-   "category": "QA/Automation",
-   "city": "Ra'anana",
-   "url": "https://www.comeet.com/jobs/drivenets/72.006/qa-e2e-engineer/51.859",
    "first_seen": "2026-11-30"
   },
   {

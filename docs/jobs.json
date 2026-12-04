@@ -1,54 +1,33 @@
 {
- "generated_at": "2026-12-03T06:12:29+00:00",
+ "generated_at": "2026-12-04T07:31:16+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
   "intel: CalledProcessError",
+  "marvell: CalledProcessError",
+  "hp: CalledProcessError",
+  "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 52,
+ "count": 48,
  "jobs": [
+  {
+   "company": "Amazon",
+   "title": "Data Engineer Intern",
+   "category": "AI/Data",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10619929/data-engineer-intern",
+   "first_seen": "2026-12-04"
+  },
   {
    "company": "Via",
    "title": "Technical Support Specialist",
    "category": "Support/NOC",
    "city": "Tel Aviv",
    "url": "https://job-boards.greenhouse.io/via/jobs/8966807002",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "company": "Motorolasolutions",
-   "title": "QA Automation Test Engineer",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Tel-Aviv-Israel-ZIL87/QA-Engineer_R62424",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "company": "Marvell",
-   "title": "AI research intern",
-   "category": "AI/Data",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-research-intern_2605267",
    "first_seen": "2026-12-03"
   },
   {
@@ -353,14 +332,6 @@
    "category": "QA/Automation",
    "city": "Tel Aviv",
    "url": "https://www.amazon.jobs/en/jobs/10611002/verification-student-nitro-team",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Amazon",
-   "title": "Software Development Student",
-   "category": "Backend/SW",
-   "city": "Haifa",
-   "url": "https://www.amazon.jobs/en/jobs/10558894/software-development-student",
    "first_seen": "2026-11-30"
   },
   {

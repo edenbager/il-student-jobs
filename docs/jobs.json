@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T07:31:16+00:00",
+ "generated_at": "2026-12-04T20:18:09+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -8,6 +8,7 @@
   "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
+  "salesforce: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"

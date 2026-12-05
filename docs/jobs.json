@@ -1,20 +1,49 @@
 {
- "generated_at": "2026-12-04T20:18:09+00:00",
+ "generated_at": "2026-12-05T05:57:10+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
-  "intel: CalledProcessError",
-  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
-  "salesforce: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 48,
+ "count": 52,
  "jobs": [
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-05"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-05"
+  },
+  {
+   "company": "Marvell",
+   "title": "AI research intern",
+   "category": "AI/Data",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-research-intern_2605267",
+   "first_seen": "2026-12-05"
+  },
+  {
+   "company": "Intel",
+   "title": "System Engineering student for Intel Kiryat Gat",
+   "category": "Backend/SW",
+   "city": "Kiryat Gat",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/System-Engineering-student-for-Intel-Kiryat-Gat_JR0289113",
+   "first_seen": "2026-12-05"
+  },
   {
    "company": "Amazon",
    "title": "Data Engineer Intern",

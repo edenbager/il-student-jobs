@@ -1,15 +1,16 @@
 {
- "generated_at": "2026-12-06T05:44:27+00:00",
+ "generated_at": "2026-12-06T15:13:54+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
+  "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 52,
+ "count": 51,
  "jobs": [
   {
    "company": "Marvell",
@@ -153,14 +154,6 @@
    "category": "AI/Data",
    "city": "Hod HaSharon",
    "url": "https://www.comeet.com/jobs/thetaray/72.00F/bi--data-analyst-student/3F.475",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Team8",
-   "title": "Team8 Cyber Stealth Startup - AI Engineer (Entry-level)",
-   "category": "AI/Data",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/team8/61.003/team8-cyber-stealth-startup---ai-engineer/3E.578",
    "first_seen": "2026-11-30"
   },
   {

@@ -1,16 +1,14 @@
 {
- "generated_at": "2026-12-06T15:13:54+00:00",
+ "generated_at": "2026-12-06T23:54:40+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
-  "amat: CalledProcessError",
-  "kla: CalledProcessError",
-  "broadcom: CalledProcessError"
+  "kla: CalledProcessError"
  ],
- "count": 51,
+ "count": 56,
  "jobs": [
   {
    "company": "Marvell",
@@ -34,6 +32,46 @@
    "category": "AI/Data",
    "city": "Israel",
    "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-research-intern_2605267",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Validation Engineer (Software QA Engineer)",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Validation-Engineer_R2517856",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Software Validation Engineer (QA Engineer)",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Software-Validation-Engineer--QA-Engineer-_R2630240",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Global Product Support (GPS) Engineer",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Global-Product-Support--GPS--Engineer_R2634007",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Customer Support Technician - Kiryat Gat",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Kiryat-GatISR/Customer-Support-Technician---Kiryat-Gat_R2610411",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Customer Support Technician",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Mig-HaemekISR/Customer-Support-Technician_R2623767",
    "first_seen": "2026-12-06"
   },
   {

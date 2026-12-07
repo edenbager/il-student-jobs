@@ -1,87 +1,19 @@
 {
- "generated_at": "2026-12-06T23:54:40+00:00",
+ "generated_at": "2026-12-07T06:06:57+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
+  "intel: CalledProcessError",
+  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
-  "kla: CalledProcessError"
+  "amat: CalledProcessError",
+  "kla: CalledProcessError",
+  "broadcom: CalledProcessError"
  ],
- "count": 56,
+ "count": 47,
  "jobs": [
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Marvell",
-   "title": "AI research intern",
-   "category": "AI/Data",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-research-intern_2605267",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Validation Engineer (Software QA Engineer)",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Validation-Engineer_R2517856",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Software Validation Engineer (QA Engineer)",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Software-Validation-Engineer--QA-Engineer-_R2630240",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Global Product Support (GPS) Engineer",
-   "category": "Support/NOC",
-   "city": "Israel",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Global-Product-Support--GPS--Engineer_R2634007",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Customer Support Technician - Kiryat Gat",
-   "category": "Support/NOC",
-   "city": "Kiryat Gat",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Kiryat-GatISR/Customer-Support-Technician---Kiryat-Gat_R2610411",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Customer Support Technician",
-   "category": "Support/NOC",
-   "city": "Israel",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Mig-HaemekISR/Customer-Support-Technician_R2623767",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "company": "Intel",
-   "title": "System Engineering student for Intel Kiryat Gat",
-   "category": "Backend/SW",
-   "city": "Kiryat Gat",
-   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/System-Engineering-student-for-Intel-Kiryat-Gat_JR0289113",
-   "first_seen": "2026-12-05"
-  },
   {
    "company": "Amazon",
    "title": "Data Engineer Intern",

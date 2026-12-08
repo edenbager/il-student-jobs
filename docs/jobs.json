@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T06:06:57+00:00",
+ "generated_at": "2026-12-08T01:14:31+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -12,8 +12,24 @@
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 47,
+ "count": 48,
  "jobs": [
+  {
+   "company": "Forter",
+   "title": "Technical Support Data Analyst",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://job-boards.greenhouse.io/forter/jobs/8959013002",
+   "first_seen": "2026-12-08"
+  },
+  {
+   "company": "Amazon",
+   "title": "Software Engineer Student, Virtual Platforms, Annapurna Labs",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10622283/software-engineer-student-virtual-platforms-annapurna-labs",
+   "first_seen": "2026-12-08"
+  },
   {
    "company": "Amazon",
    "title": "Data Engineer Intern",
@@ -340,14 +356,6 @@
    "category": "QA/Automation",
    "city": "Tel Aviv",
    "url": "https://www.amazon.jobs/en/jobs/10503596/sw-automation-student-annapurna-labs",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Amazon",
-   "title": "Junior Verification Engineer",
-   "category": "QA/Automation",
-   "city": "Haifa",
-   "url": "https://www.amazon.jobs/en/jobs/10594276/junior-verification-engineer",
    "first_seen": "2026-11-30"
   },
   {

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T03:12:58+00:00",
+ "generated_at": "2026-12-09T19:56:54+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -10,7 +10,7 @@
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 51,
+ "count": 50,
  "jobs": [
   {
    "company": "Marvell",
@@ -26,6 +26,14 @@
    "category": "QA/Automation",
    "city": "Israel",
    "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "company": "Insightec",
+   "title": "SW QA student",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.comeet.com/jobs/insightec/4A.004/sw-qa-student/17.67D",
    "first_seen": "2026-12-09"
   },
   {
@@ -178,14 +186,6 @@
    "category": "Support/NOC",
    "city": "Tel Aviv",
    "url": "https://www.comeet.com/jobs/papayagaming/46.00B/customer-support-agent-native-level-english/D4.474",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Kelatechnologies",
-   "title": "QA Automation Engineer",
-   "category": "QA/Automation",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/qa-automation-engineer/57.47D",
    "first_seen": "2026-11-30"
   },
   {
@@ -378,14 +378,6 @@
    "category": "QA/Automation",
    "city": "Tel Aviv",
    "url": "https://www.amazon.jobs/en/jobs/10503596/sw-automation-student-annapurna-labs",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Amazon",
-   "title": "Junior Formal Verification Engineer, Annapurna Labs",
-   "category": "QA/Automation",
-   "city": "Haifa",
-   "url": "https://www.amazon.jobs/en/jobs/10579756/junior-formal-verification-engineer-annapurna-labs",
    "first_seen": "2026-11-30"
   },
   {

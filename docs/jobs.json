@@ -1,19 +1,33 @@
 {
- "generated_at": "2026-12-08T17:38:49+00:00",
+ "generated_at": "2026-12-09T03:12:58+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
-  "intel: CalledProcessError",
-  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 49,
+ "count": 51,
  "jobs": [
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-09"
+  },
   {
    "company": "SuperPlay",
    "title": "QA & Operations Manager (Entry-level)",

@@ -1,19 +1,41 @@
 {
- "generated_at": "2026-12-11T08:53:08+00:00",
+ "generated_at": "2026-12-12T05:04:30+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
-  "intel: CalledProcessError",
-  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 49,
+ "count": 52,
  "jobs": [
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-12"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-12"
+  },
+  {
+   "company": "Intel",
+   "title": "FAB 28 Capital Strategic Planning data analyst - Msc Student position",
+   "category": "AI/Data",
+   "city": "Israel",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/FAB-28-Capital-Strategic-Planning-data-analyst---Msc-Student-position_JR0289839",
+   "first_seen": "2026-12-12"
+  },
   {
    "company": "Salesforce",
    "title": "AI Automation Offensive Security",

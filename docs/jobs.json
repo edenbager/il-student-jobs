@@ -1,64 +1,19 @@
 {
- "generated_at": "2026-12-14T03:13:06+00:00",
+ "generated_at": "2026-12-15T00:29:12+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
+  "intel: CalledProcessError",
+  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
+  "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 54,
+ "count": 45,
  "jobs": [
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
-   "first_seen": "2026-12-14"
-  },
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
-   "first_seen": "2026-12-14"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Validation Engineer (Software QA Engineer)",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Validation-Engineer_R2517856",
-   "first_seen": "2026-12-14"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Software Validation Engineer (QA Engineer)",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Software-Validation-Engineer--QA-Engineer-_R2630240",
-   "first_seen": "2026-12-14"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Customer Support Technician - Kiryat Gat",
-   "category": "Support/NOC",
-   "city": "Kiryat Gat",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Kiryat-GatISR/Customer-Support-Technician---Kiryat-Gat_R2610411",
-   "first_seen": "2026-12-14"
-  },
-  {
-   "company": "Applied Materials",
-   "title": "Customer Support Technician",
-   "category": "Support/NOC",
-   "city": "Israel",
-   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Mig-HaemekISR/Customer-Support-Technician_R2623767",
-   "first_seen": "2026-12-14"
-  },
   {
    "company": "Upwind",
    "title": "AI & Threats Engineering (Entry-level)",
@@ -82,22 +37,6 @@
    "city": "Haifa",
    "url": "https://www.comeet.com/jobs/insightec/4A.004/sw-qa-student/17.67D",
    "first_seen": "2026-12-09"
-  },
-  {
-   "company": "SuperPlay",
-   "title": "QA & Operations Manager (Entry-level)",
-   "category": "QA/Automation",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/superplay/28.003/qa--operations-manager/9E.667",
-   "first_seen": "2026-12-08"
-  },
-  {
-   "company": "Forter",
-   "title": "Technical Support Data Analyst",
-   "category": "Support/NOC",
-   "city": "Tel Aviv",
-   "url": "https://job-boards.greenhouse.io/forter/jobs/8959013002",
-   "first_seen": "2026-12-08"
   },
   {
    "company": "Amazon",
@@ -217,14 +156,6 @@
    "category": "Support/NOC",
    "city": "Tel Aviv",
    "url": "https://www.comeet.com/jobs/papayagaming/46.00B/customer-support-agent-native-level-english/D4.474",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Kelatechnologies",
-   "title": "Machine Learning Developer (Entry-level)",
-   "category": "AI/Data",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/machine-learning-developer/A0.866",
    "first_seen": "2026-11-30"
   },
   {

@@ -1,19 +1,40 @@
 {
- "generated_at": "2026-12-16T01:53:43+00:00",
+ "generated_at": "2026-12-16T16:41:43+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
   "intel: CalledProcessError",
-  "marvell: CalledProcessError",
-  "hp: CalledProcessError",
-  "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 46,
+ "count": 49,
  "jobs": [
+  {
+   "company": "Motorolasolutions",
+   "title": "QA Automation Test Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Tel-Aviv-Israel-ZIL87/QA-Engineer_R62424",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-16"
+  },
   {
    "company": "Amazon",
    "title": "Data Center Engineering Operations Technician - 2027 Internship, DCEO",

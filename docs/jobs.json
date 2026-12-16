@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T00:29:12+00:00",
+ "generated_at": "2026-12-16T01:53:43+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -12,8 +12,16 @@
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 45,
+ "count": 46,
  "jobs": [
+  {
+   "company": "Amazon",
+   "title": "Data Center Engineering Operations Technician - 2027 Internship, DCEO",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10629362/data-center-engineering-operations-technician-2027-internship-dceo",
+   "first_seen": "2026-12-16"
+  },
   {
    "company": "Upwind",
    "title": "AI & Threats Engineering (Entry-level)",

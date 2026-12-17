@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T12:21:18+00:00",
+ "generated_at": "2026-12-17T21:47:09+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -10,9 +10,10 @@
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
-  "broadcom: CalledProcessError"
+  "broadcom: CalledProcessError",
+  "oligo: CalledProcessError"
  ],
- "count": 45,
+ "count": 43,
  "jobs": [
   {
    "company": "Amazon",
@@ -124,14 +125,6 @@
    "category": "Support/NOC",
    "city": "Tel Aviv",
    "url": "https://www.comeet.com/jobs/vastdata/43.001/customer-support-engineer/96.61C",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Upwind",
-   "title": "Technical Support Engineer- Student",
-   "category": "Support/NOC",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/upwind/49.004/technical-support-engineer--student/93.57F",
    "first_seen": "2026-11-30"
   },
   {
@@ -308,14 +301,6 @@
    "category": "AI/Data",
    "city": "Israel",
    "url": "https://www.comeet.com/jobs/biocatch/03.00E/ai--software-infra-engineer/29.477",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Augury",
-   "title": "Hardware Validation & Automation Student",
-   "category": "QA/Automation",
-   "city": "Haifa",
-   "url": "https://www.augury.com/careers/8929757002?gh_jid=8929757002",
    "first_seen": "2026-11-30"
   },
   {

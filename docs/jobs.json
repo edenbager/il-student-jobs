@@ -1,41 +1,19 @@
 {
- "generated_at": "2026-12-17T04:37:16+00:00",
+ "generated_at": "2026-12-17T12:21:18+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
+  "intel: CalledProcessError",
+  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError"
  ],
- "count": 49,
+ "count": 45,
  "jobs": [
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
-   "first_seen": "2026-12-16"
-  },
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
-   "first_seen": "2026-12-16"
-  },
-  {
-   "company": "Intel",
-   "title": "People and Training Programs Support Student - Kiryat Gat",
-   "category": "Support/NOC",
-   "city": "Kiryat Gat",
-   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/People-and-Training-Programs-Support-Student---Kiryat-Gat_JR0290071",
-   "first_seen": "2026-12-16"
-  },
   {
    "company": "Amazon",
    "title": "Data Center Engineering Operations Technician - 2027 Internship, DCEO",
@@ -354,14 +332,6 @@
    "category": "QA/Automation",
    "city": "Tel Aviv",
    "url": "https://www.amazon.jobs/en/jobs/10611002/verification-student-nitro-team",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Amazon",
-   "title": "Software Automation Student , Annapurna Labs",
-   "category": "QA/Automation",
-   "city": "Haifa",
-   "url": "https://www.amazon.jobs/en/jobs/10582178/software-automation-student-annapurna-labs",
    "first_seen": "2026-11-30"
   },
   {

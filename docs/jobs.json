@@ -1,20 +1,73 @@
 {
- "generated_at": "2026-12-18T17:31:05+00:00",
+ "generated_at": "2026-12-18T21:35:10+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
-  "intel: CalledProcessError",
-  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
-  "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 43,
+ "count": 50,
  "jobs": [
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "company": "Intel",
+   "title": "People and Training Programs Support Student - Kiryat Gat",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/People-and-Training-Programs-Support-Student---Kiryat-Gat_JR0290071",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Validation Engineer (Software QA Engineer)",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Validation-Engineer_R2517856",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Software Validation Engineer (QA Engineer)",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/RehovotISR/Software-Validation-Engineer--QA-Engineer-_R2630240",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Customer Support Technician - Kiryat Gat",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Kiryat-GatISR/Customer-Support-Technician---Kiryat-Gat_R2610411",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "company": "Applied Materials",
+   "title": "Customer Support Technician",
+   "category": "Support/NOC",
+   "city": "Israel",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Mig-HaemekISR/Customer-Support-Technician_R2623767",
+   "first_seen": "2026-12-18"
+  },
   {
    "company": "Amazon",
    "title": "Data Center Engineering Operations Technician - 2027 Internship, DCEO",

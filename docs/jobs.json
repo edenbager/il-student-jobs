@@ -1,10 +1,9 @@
 {
- "generated_at": "2026-12-19T03:49:08+00:00",
+ "generated_at": "2026-12-19T11:29:05+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
-  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
@@ -12,8 +11,24 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 44,
+ "count": 46,
  "jobs": [
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-19"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-19"
+  },
   {
    "company": "Intel",
    "title": "People and Training Programs Support Student - Kiryat Gat",

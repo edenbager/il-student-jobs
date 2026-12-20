@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T11:37:19+00:00",
+ "generated_at": "2026-12-20T16:48:15+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -11,16 +11,8 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 48,
+ "count": 47,
  "jobs": [
-  {
-   "company": "Upwind",
-   "title": "Junior Software Engineer, Platforms",
-   "category": "Backend/SW",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/upwind/49.004/junior-software-engineer-platforms/1F.574",
-   "first_seen": "2026-12-20"
-  },
   {
    "company": "Upwind",
    "title": "Corporate Security Engineer (Entry-level)",

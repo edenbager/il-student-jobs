@@ -1,26 +1,20 @@
 {
- "generated_at": "2026-12-19T20:52:14+00:00",
+ "generated_at": "2026-12-20T03:36:28+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
   "intel: CalledProcessError",
   "marvell: CalledProcessError",
+  "hp: CalledProcessError",
+  "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
   "kla: CalledProcessError",
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 44,
+ "count": 43,
  "jobs": [
-  {
-   "company": "Motorolasolutions",
-   "title": "QA Automation Test Engineer",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Tel-Aviv-Israel-ZIL87/QA-Engineer_R62424",
-   "first_seen": "2026-12-19"
-  },
   {
    "company": "Amazon",
    "title": "Data Center Engineering Operations Technician - 2027 Internship, DCEO",

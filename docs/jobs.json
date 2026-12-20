@@ -1,11 +1,9 @@
 {
- "generated_at": "2026-12-20T03:36:28+00:00",
+ "generated_at": "2026-12-20T11:37:19+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
-  "intel: CalledProcessError",
-  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
@@ -13,8 +11,56 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 43,
+ "count": 48,
  "jobs": [
+  {
+   "company": "Upwind",
+   "title": "Junior Software Engineer, Platforms",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/upwind/49.004/junior-software-engineer-platforms/1F.574",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "company": "Upwind",
+   "title": "Corporate Security Engineer (Entry-level)",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/upwind/49.004/corporate-security-engineer/99.67D",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "company": "Kelatechnologies",
+   "title": "Machine Learning Developer (Entry-level)",
+   "category": "AI/Data",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/machine-learning-developer/A0.866",
+   "first_seen": "2026-12-20"
+  },
+  {
+   "company": "Intel",
+   "title": "People and Training Programs Support Student - Kiryat Gat",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/People-and-Training-Programs-Support-Student---Kiryat-Gat_JR0290071",
+   "first_seen": "2026-12-20"
+  },
   {
    "company": "Amazon",
    "title": "Data Center Engineering Operations Technician - 2027 Internship, DCEO",
@@ -269,14 +315,6 @@
    "category": "QA/Automation",
    "city": "Tel Aviv",
    "url": "https://www.catonetworks.com/careers/careers-post/4363008101?gh_jid=4363008101",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Cato Networks",
-   "title": "IT Support Specialist",
-   "category": "Support/NOC",
-   "city": "Tel Aviv",
-   "url": "https://www.catonetworks.com/careers/careers-post/4832252101?gh_jid=4832252101",
    "first_seen": "2026-11-30"
   },
   {

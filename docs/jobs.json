@@ -1,9 +1,11 @@
 {
- "generated_at": "2026-12-20T16:48:15+00:00",
+ "generated_at": "2026-12-20T21:04:44+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
+  "intel: CalledProcessError",
+  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
@@ -11,8 +13,16 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 47,
+ "count": 45,
  "jobs": [
+  {
+   "company": "Upwind",
+   "title": "Technical Support Engineer- Student",
+   "category": "Support/NOC",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/upwind/49.004/technical-support-engineer--student/93.57F",
+   "first_seen": "2026-12-20"
+  },
   {
    "company": "Upwind",
    "title": "Corporate Security Engineer (Entry-level)",
@@ -22,35 +32,11 @@
    "first_seen": "2026-12-20"
   },
   {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
-   "first_seen": "2026-12-20"
-  },
-  {
-   "company": "Marvell",
-   "title": "Design Verification- Intern",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
-   "first_seen": "2026-12-20"
-  },
-  {
    "company": "Kelatechnologies",
    "title": "Machine Learning Developer (Entry-level)",
    "category": "AI/Data",
    "city": "Tel Aviv",
    "url": "https://www.comeet.com/jobs/kelatechnologies/2A.007/machine-learning-developer/A0.866",
-   "first_seen": "2026-12-20"
-  },
-  {
-   "company": "Intel",
-   "title": "People and Training Programs Support Student - Kiryat Gat",
-   "category": "Support/NOC",
-   "city": "Kiryat Gat",
-   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/People-and-Training-Programs-Support-Student---Kiryat-Gat_JR0290071",
    "first_seen": "2026-12-20"
   },
   {

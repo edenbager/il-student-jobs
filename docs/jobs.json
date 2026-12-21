@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T03:53:54+00:00",
+ "generated_at": "2026-12-21T14:11:38+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -13,22 +13,22 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 45,
+ "count": 44,
  "jobs": [
+  {
+   "company": "Insightec",
+   "title": "Software QA Engineer",
+   "category": "QA/Automation",
+   "city": "Haifa",
+   "url": "https://www.comeet.com/jobs/insightec/4A.004/software-qa-engineer/72.775",
+   "first_seen": "2026-12-21"
+  },
   {
    "company": "Upwind",
    "title": "Technical Support Engineer- Student",
    "category": "Support/NOC",
    "city": "Tel Aviv",
    "url": "https://www.comeet.com/jobs/upwind/49.004/technical-support-engineer--student/93.57F",
-   "first_seen": "2026-12-20"
-  },
-  {
-   "company": "Upwind",
-   "title": "Corporate Security Engineer (Entry-level)",
-   "category": "Backend/SW",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/upwind/49.004/corporate-security-engineer/99.67D",
    "first_seen": "2026-12-20"
   },
   {
@@ -54,14 +54,6 @@
    "city": "Tel Aviv",
    "url": "https://www.comeet.com/jobs/upwind/49.004/ai--threats-engineering/D8.674",
    "first_seen": "2026-12-13"
-  },
-  {
-   "company": "Salesforce",
-   "title": "AI Automation Offensive Security",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Israel---Tel-Aviv/Lead-AI-Automation-Developer_JR353563",
-   "first_seen": "2026-12-10"
   },
   {
    "company": "Insightec",

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:28:39+00:00",
+ "generated_at": "2026-12-22T22:43:53+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -13,7 +13,7 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 44,
+ "count": 43,
  "jobs": [
   {
    "company": "Upwind",
@@ -309,14 +309,6 @@
    "category": "AI/Data",
    "city": "Israel",
    "url": "https://www.comeet.com/jobs/biocatch/03.00E/ai--software-infra-engineer/29.477",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "Amazon",
-   "title": "Verification student",
-   "category": "QA/Automation",
-   "city": "Haifa",
-   "url": "https://www.amazon.jobs/en/jobs/10612746/verification-student",
    "first_seen": "2026-11-30"
   },
   {

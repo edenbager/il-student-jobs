@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T00:02:48+00:00",
+ "generated_at": "2026-12-22T13:28:39+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -13,7 +13,7 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 46,
+ "count": 44,
  "jobs": [
   {
    "company": "Upwind",
@@ -33,19 +33,19 @@
   },
   {
    "company": "Insightec",
-   "title": "Software QA Engineer",
+   "title": "SW QA Engineer",
    "category": "QA/Automation",
-   "city": "Haifa",
-   "url": "https://www.comeet.com/jobs/insightec/4A.004/software-qa-engineer/72.775",
-   "first_seen": "2026-12-21"
+   "city": "Israel",
+   "url": "https://www.comeet.com/jobs/insightec/4A.004/sw-qa-engineer/66.574",
+   "first_seen": "2026-12-22"
   },
   {
-   "company": "Upwind",
-   "title": "Technical Support Engineer- Student",
-   "category": "Support/NOC",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/upwind/49.004/technical-support-engineer--student/93.57F",
-   "first_seen": "2026-12-20"
+   "company": "Insightec",
+   "title": "Software QA Engineer",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://www.comeet.com/jobs/insightec/4A.004/software-qa-engineer/72.775",
+   "first_seen": "2026-12-21"
   },
   {
    "company": "Kelatechnologies",
@@ -208,14 +208,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "company": "Insightec",
-   "title": "Software QA Engineer",
-   "category": "QA/Automation",
-   "city": "Israel",
-   "url": "https://www.comeet.com/jobs/insightec/4A.004/software-qa-engineer/66.574",
-   "first_seen": "2026-11-30"
-  },
-  {
    "company": "InManage",
    "title": "QA (Entry-level)",
    "category": "QA/Automation",
@@ -245,14 +237,6 @@
    "category": "Support/NOC",
    "city": "Tel Aviv",
    "url": "https://www.comeet.com/jobs/inmanage/B7.006/junior-it/76.B26",
-   "first_seen": "2026-11-30"
-  },
-  {
-   "company": "InManage",
-   "title": "Junior Backend Developer (PHP)",
-   "category": "Backend/SW",
-   "city": "Tel Aviv",
-   "url": "https://www.comeet.com/jobs/inmanage/B7.006/junior-backend-developer-php/A8.A20",
    "first_seen": "2026-11-30"
   },
   {

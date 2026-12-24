@@ -1,11 +1,9 @@
 {
- "generated_at": "2026-12-24T13:13:45+00:00",
+ "generated_at": "2026-12-24T22:28:50+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError",
-  "intel: CalledProcessError",
-  "marvell: CalledProcessError",
   "hp: CalledProcessError",
   "motorolasolutions: CalledProcessError",
   "amat: CalledProcessError",
@@ -13,8 +11,40 @@
   "broadcom: CalledProcessError",
   "oligo: CalledProcessError"
  ],
- "count": 41,
+ "count": 45,
  "jobs": [
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "company": "Marvell",
+   "title": "Design Verification- Intern",
+   "category": "QA/Automation",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "company": "Marvell",
+   "title": "AI engineer intern",
+   "category": "AI/Data",
+   "city": "Israel",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-engineer-intern_2605266",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "company": "Intel",
+   "title": "People and Training Programs Support Student - Kiryat Gat",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Israel-Kiryat-Gat/People-and-Training-Programs-Support-Student---Kiryat-Gat_JR0290071",
+   "first_seen": "2026-12-24"
+  },
   {
    "company": "Cato Networks",
    "title": "Support Enablement Engineer",

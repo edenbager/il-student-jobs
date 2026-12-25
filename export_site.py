@@ -42,7 +42,7 @@ CITIES = [
     ("Jerusalem", r"jerusalem"), ("Netanya", r"netanya"), ("Rehovot", r"rehovot"),
     ("Be'er Sheva", r"be.?er.?sheva"), ("Yokneam", r"yokne"), ("Hod HaSharon", r"hod hasharon"),
     ("Kfar Saba", r"kfar saba"), ("Caesarea", r"caesarea"), ("Yavne", r"yavne"),
-    ("Ness Ziona", r"ness ziona"), ("Kiryat Gat", r"kiryat gat"), ("Migdal HaEmek", r"migdal"),
+    ("Ness Ziona", r"ness ziona"), ("Kiryat Gat", r"kiryat gat"), ("Migdal HaEmek", r"migdal|mig.?haemek"),
 ]
 
 # Board names that do not read well as company names.

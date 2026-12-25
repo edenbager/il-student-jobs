@@ -119,7 +119,7 @@ def workday(company, server, site):
             if offset == 0:
                 total = page.get("total", 0)
             for j in page.get("jobPostings", []):
-                path = j.get("externalPath", "")
+                path = j.get("externalPath") or ""
                 where = j.get("locationsText") or ""
                 if country:  # already filtered to Israel. The city can be only in the address: /job/IL---Petah-Tikva/...
                     where += " " + "/".join(path.split("/")[:3]).replace("-", " ") + ", Israel"

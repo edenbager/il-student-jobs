@@ -87,6 +87,7 @@ class FailedBoards(unittest.TestCase):
         with mock.patch.object(export_site.watch, "fetch", side_effect=feed):
             location = next(export_site.watch.workday("marvell", "wd1", "Careers"))[2]
         self.assertEqual(export_site.city(location), "Petah Tikva")
+        self.assertEqual(export_site.city("/job/Mig HaemekISR, Israel"), "Migdal HaEmek")  # a real address
 
     def test_the_reason_curl_gives_is_kept(self):
         def refused():

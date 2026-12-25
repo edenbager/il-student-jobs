@@ -22,10 +22,11 @@ KEEP_DAYS = 7  # how long the roles of a board that can't be read stay on the pa
 
 # A role is kept when its title says it is for students or juniors, or when it is an
 # entry-type role (QA, NOC, support, automation) that does not ask for a senior person.
-ENTRY = re.compile(r"\b(students?|interns?|internship|junior|jr|graduates?|entry[- ]level|entry)\b", re.I)
-ENTRY_TYPE = re.compile(r"\b(qa|noc|support|automation)\b", re.I)
+ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]level|entry)\b", re.I)
+# "Interns" is here and not above: "Team Lead, Interns Program" is not a role for an intern.
+ENTRY_TYPE = re.compile(r"\b(qa|noc|support|automation|students|interns|graduates)\b", re.I)
 SENIOR = re.compile(r"\b(senior|sr|lead|leader|principal|staff|manager|head|director|architect|vp|"
-                    r"ii|iii|iv|tier[ -]?[23])\b", re.I)  # "Engineer III", "Tier 3": not entry level
+                    r"ii|iii|iv|tier ?2|tier[ -]?3)\b", re.I)  # "Engineer III", "Tier 3": not entry level
 
 # First match wins, so QA comes before the wider "engineer" words.
 CATEGORIES = [

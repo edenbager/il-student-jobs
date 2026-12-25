@@ -37,6 +37,15 @@ class TitleRules(unittest.TestCase):
             with self.subTest(title):
                 self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
 
+    def test_senior_and_other_jobs_stay_out(self):
+        for title in ("Principal QA Engineer", "Head of Students IT Programs", "Software Team Lead - Interns Program",
+                      "University Recruiter, Interns (Software)", "Junior CNC Programmer", "PLC Programmer Student"):
+            with self.subTest(title):
+                self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_tier_1_is_not_senior(self):
+        self.assertTrue(export_site.suitable("NOC Tier-1/Tier-2 Engineer", "Haifa, Israel"))
+
     def test_data_comes_before_software(self):
         self.assertEqual(export_site.category("Data Engineer Student"), "AI/Data")
 
@@ -63,12 +72,12 @@ class Readers(unittest.TestCase):
         def page(total, count):
             return {"total": total, "jobPostings": [{"title": "QA", "externalPath": "/job/x"}] * count}
         facets = {"facets": [{"facetParameter": "c", "values": [{"descriptor": "Israel", "id": "x"}]}]}
-        roles = read_board(watch.workday, "intel", "wd1", "External", feed=[facets, page(45, 20), page(0, 20), page(0, 5)])
-        self.assertEqual(len(roles), 45)
+        feed = [facets, page(145, 20)] + [page(0, 20)] * 6 + [page(0, 5)]
+        self.assertEqual(len(read_board(watch.workday, "intel", "wd1", "External", feed=feed)), 145)
 
     def test_amazon_adds_the_country(self):
-        feed = [{"jobs": [{"title": "QA", "job_path": "/1", "city": "Or Yehuda"}]}, {"jobs": []}, {"jobs": []}]
-        self.assertEqual(read_board(watch.amazon, feed=feed), [("QA", "Or Yehuda, Israel")])
+        feed = [{"jobs": []}, {"jobs": []}, {"jobs": [{"title": "QA", "job_path": "/1", "city": "Or Yehuda"}]}]
+        self.assertEqual(read_board(watch.amazon, feed=feed), [("QA", "Or Yehuda, Israel")])  # from the third search
 
     def test_greenhouse_role_without_a_place_does_not_stop_the_board(self):
         jobs = [{"id": 1, "title": "A", "absolute_url": "u", "location": None},
@@ -94,6 +103,11 @@ class Readers(unittest.TestCase):
         self.assertEqual(read_board(watch.plarium, page=f"self.__next_f.push([1,{piece}])"), [("QA", "Warsaw, Israel")])
 
 
+    def test_an_empty_description_counts_as_unread(self):
+        with self.assertRaises(ValueError):
+            watch.described("<p> </p>")
+
+
 class Telegram(unittest.TestCase):
     def run_with(self, count):
         """One run with roles 0..count-1 on the page. Returns how many messages went out."""
@@ -113,6 +127,11 @@ class Telegram(unittest.TestCase):
 
     def test_a_role_that_comes_back_is_not_sent_again(self):
         self.assertEqual([self.run_with(1), self.run_with(0), self.run_with(1)], [1, 0, 0])
+
+    def test_a_refused_message_is_an_error(self):
+        with mock.patch.object(notify.urllib.request, "urlopen", return_value=io.StringIO('{"ok": false}')):
+            with self.assertRaises(RuntimeError):
+                notify.send("t", "c", "text")
 
     def test_at_most_twenty_messages_per_run(self):
         self.assertEqual(self.run_with(30), 20)

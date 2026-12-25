@@ -38,9 +38,13 @@ TECH = re.compile(r"software|developer|automation|\bqa\b|quality assurance|test|
                   r"\bai\b|machine learning|devops|\bnoc\b|support|\bit\b|cyber|security|integration|computer|"
                   r"backend|full[- ]?stack|algorithm|cloud|solutions? architect|system|embedded|firmware|programmer|"
                   r"\bsw\b|\bml\b|\bnlp\b|front[- ]?end|back[- ]end|help ?desk|"
-                  r"hardware|\bvlsi\b|\bchip\b|\basic\b|\bfpga\b|\bboard design", re.I)
+                  r"hardware|\bhw\b|\bvlsi\b|\bchip\b|\basic\b|\bfpga\b|\brtl\b|\bdft\b|\bdsp\b|"
+                  r"\b(board|physical|logic|analog|circuit) design|"
+                  r"\bsoc\b|\bsre\b|site reliability|\bnetwork(ing)? engineer|\bbi analyst|deep learning|web develop", re.I)
 OTHER_FIELD = re.compile(r"\bphd\b|\bmba\b|legal|mechanical|chemical|material|industrial|practical engineer|"
-                         r"marketing|sales(?!force)|supply chain|buyer|finance|account|\bhr\b|human resources|recruiter|\bcnc\b|\bplc\b", re.I)
+                         r"marketing|sales(?!force)|supply chain|buyer|procurement|purchasing|finance|financial analyst|account|"
+                         r"\bhr\b|human resources|recruiter|talent acquisition|"
+                         r"\badministrative\b|\bcnc\b|\bplc\b", re.I)
 ISRAEL = re.compile(r"israel|tel[ -]?aviv|herzl|petah|petach|ramat|ra.?anana|haifa|jerusalem|netanya|rehovot|"
                     r"be.?er.?sheva|yokne|hod hasharon|kfar saba|caesarea|kiryat|yavne|ness ziona|migdal",
                     re.I)  # no bare "IL": that is also Illinois

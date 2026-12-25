@@ -22,15 +22,15 @@ KEEP_DAYS = 7  # how long the roles of a board that can't be read stay on the pa
 
 # A role is kept when its title says it is for students or juniors, or when it is an
 # entry-type role (QA, NOC, support, automation) that does not ask for a senior person.
-ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]level|entry)\b", re.I)
+ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|grad|entry[- ]level|entry)\b", re.I)
 # "Interns" is here and not above: "Team Lead, Interns Program" is not a role for an intern.
 ENTRY_TYPE = re.compile(r"\b(qa|noc|support|automation|students|interns|graduates)\b", re.I)
-SENIOR = re.compile(r"\b(senior|sr|lead|leader|principal|staff|manager|head|director|architect|vp|"
+SENIOR = re.compile(r"\b(senior|sr|experienced|lead|leader|principal|staff|manager|head|director|architect|vp|"
                     r"ii|iii|iv|tier[ -]?3)\b", re.I)  # "Engineer III", "Tier 3": not entry level
 TIER_1 = re.compile(r"\btier[ -]?1\b", re.I)
 TIER_2 = re.compile(r"\btier[ -]?2\b", re.I)
 # "Team Lead - Internship Program" runs the program. An architect does not: "Architect - Graduate Program" is junior.
-PROGRAM = re.compile(r"\b(student|intern|internship|graduate)s? program(s|me|mes)?\b", re.I)
+PROGRAM = re.compile(r"\b(student|intern|internship|graduate|grad)s? program(s|me|mes)?\b", re.I)
 RUNS_PROGRAM = re.compile(r"\b(senior|sr|lead|leader|principal|staff|manager|head|director|vp)\b", re.I)
 
 # First match wins, so QA comes before the wider "engineer" words.
@@ -39,7 +39,7 @@ CATEGORIES = [
     ("Support/NOC", re.compile(r"support|\bnoc\b|help ?desk|\bit\b|technician", re.I)),
     ("AI/Data", re.compile(r"\bai\b|\bml\b|machine learning|data|algorithm|computer vision|\bnlp\b", re.I)),
     ("Backend/SW", re.compile(r"software|\bsw\b|developer|backend|back-end|front[- ]?end|full[- ]?stack|engineer|devops|cloud|"
-                              r"programmer|firmware|embedded", re.I)),
+                              r"programmer|firmware|embedded|\bsre\b|web develop", re.I)),
 ]
 
 CITIES = [

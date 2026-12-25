@@ -96,6 +96,29 @@ class TitleRules(unittest.TestCase):
             with self.subTest(title):
                 self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
 
+    def test_more_student_titles_count(self):
+        for title in ("Physical Design Student", "Logic Design Engineer Student", "Analog Design Intern",
+                      "Circuit Design Student", "RTL Design Intern", "DFT Student", "DSP Engineer Student", "HW Student",
+                      "SOC Analyst Student", "Junior SOC Analyst", "SRE Student", "Site Reliability Engineer Intern",
+                      "Junior Network Engineer", "Networking Engineer Student", "BI Analyst Student",
+                      "Deep Learning Intern", "Web Development Intern", "Software Engineer, New Grad",
+                      "Software Engineer - New College Grad 2027"):
+            with self.subTest(title):
+                self.assertTrue(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_more_titles_stay_out(self):
+        for title in ("Experienced QA Engineer", "Procurement Intern - Hardware", "Purchasing Student - Systems",
+                      "Talent Acquisition Student, Software", "Financial Analyst Student - Data",
+                      "Administrative Support Assistant", "Software Manager, New Grad Program",
+                      "Network Engineer", "Physical Design Engineer", "Site Reliability Engineer", "SOC Analyst",
+                      "Graphic Design Student", "Social Network Intern", "Bi-lingual Office Student"):
+            with self.subTest(title):
+                self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
+        for title in ("System Administrator Student", "QA Engineer - L2/L3 Networking",
+                      "Junior Developer, Financial Systems"):
+            with self.subTest(title):
+                self.assertTrue(export_site.suitable(title, "Haifa, Israel"))
+
     def test_every_other_field_stays_out(self):
         for word in ("PhD", "MBA", "Legal", "Mechanical", "Chemical", "Materials", "Industrial", "Practical Engineer",
                      "Marketing", "Sales", "Supply Chain", "Buyer", "Finance", "Accounting", "HR", "Human Resources"):
@@ -107,7 +130,7 @@ class TitleRules(unittest.TestCase):
         self.assertEqual([j["title"] for j in export_site.to_jobs(roles, {}, "d")], ["QA Engineer"])
 
     def test_software_words_without_engineer_are_software(self):
-        for title in ("SW Student", "Frontend Intern"):
+        for title in ("SW Student", "Frontend Intern", "SRE Student", "Web Development Intern"):
             with self.subTest(title):
                 self.assertEqual(export_site.category(title), "Backend/SW")
 

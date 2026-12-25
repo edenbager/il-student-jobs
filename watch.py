@@ -33,10 +33,10 @@ COMEET = ["overwolf/B1.001", "superplay/28.003", "papayagaming/46.00B", "pazu/67
           "thetaray/72.00F", "inmanage/B7.006"]
 
 # Title rules. A role must sound junior AND technical, and must not be another field.
-JUNIOR = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]level)\b", re.I)
+JUNIOR = re.compile(r"\b(students?|interns?|internship|junior|jr|graduates?|entry[- ]level)\b", re.I)
 TECH = re.compile(r"software|developer|automation|\bqa\b|quality assurance|test|verification|validation|data|"
                   r"\bai\b|machine learning|devops|\bnoc\b|support|\bit\b|cyber|security|integration|computer|"
-                  r"backend|full[- ]?stack|algorithm|cloud|solutions? architect|system", re.I)
+                  r"backend|full[- ]?stack|algorithm|cloud|solutions? architect|system|embedded|firmware|programmer", re.I)
 OTHER_FIELD = re.compile(r"\bphd\b|\bmba\b|legal|mechanical|chemical|material|industrial|practical engineer|"
                          r"marketing|sales|supply chain|buyer|finance|account|\bhr\b|human resources", re.I)
 ISRAEL = re.compile(r"israel|tel[ -]?aviv|herzl|petah|petach|ramat|ra.?anana|haifa|jerusalem|netanya|rehovot|"

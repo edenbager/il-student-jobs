@@ -1,0 +1,157 @@
+"""Offline tests. Small mistakes were put into the code on purpose, one at a time, and the other tests missed these."""
+import contextlib
+import datetime
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+
+import export_site
+import notify
+import watch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def read_board(reader, *args, feed=None, page=None):
+    """Run a reader from watch.py on a made-up answer: [(title, location), ...]."""
+    with mock.patch.object(watch, "fetch", side_effect=feed), mock.patch.object(watch, "read", return_value=page):
+        return [(title, location) for _, title, location, _, _ in reader(*args)]
+
+
+class TitleRules(unittest.TestCase):
+    def test_every_entry_word_counts(self):
+        for title in ("Software Student", "Software Students", "Software Intern", "Software Interns",
+                      "Software Internship", "Junior Developer", "Jr Developer", "Graduate Software Engineer",
+                      "Entry-level Developer", "Embedded Student", "Firmware Intern", "Programmer Student"):
+            with self.subTest(title):
+                self.assertTrue(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_tier_3_is_senior_however_it_is_written(self):
+        for title in ("Support Engineer Tier 3", "Support Engineer Tier-3", "Support Engineer Tier3"):
+            with self.subTest(title):
+                self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_data_comes_before_software(self):
+        self.assertEqual(export_site.category("Data Engineer Student"), "AI/Data")
+
+    def test_ramat_alone_is_not_ramat_gan(self):
+        self.assertEqual(export_site.city("Ramat Hasharon, Israel"), "Israel")
+
+
+class Dates(unittest.TestCase):
+    def test_newest_role_comes_first(self):
+        old, new = ({"first_seen": day, "company": "A", "title": "B"} for day in ("2026-12-01", "2026-12-24"))
+        self.assertEqual(export_site.newest_first([old, new]), [new, old])
+
+    def test_seven_days_and_a_half_is_too_long(self):
+        now = datetime.datetime(2026, 12, 20, 12, tzinfo=datetime.timezone.utc)
+        for hours, kept in ((7 * 24, 1), (7 * 24 + 12, 0)):
+            old = {"generated_at": (now - datetime.timedelta(hours=hours)).isoformat(), "jobs": [{"company": "NICE"}]}
+            with self.subTest(hours):
+                self.assertEqual(len(export_site.keep_unread(old, ["nice: ValueError"], now)[0]), kept)
+
+
+class Readers(unittest.TestCase):
+    def test_workday_reads_every_page(self):
+        """Workday says the total on the first page only; later pages say 0."""
+        def page(total, count):
+            return {"total": total, "jobPostings": [{"title": "QA", "externalPath": "/job/x"}] * count}
+        facets = {"facets": [{"facetParameter": "c", "values": [{"descriptor": "Israel", "id": "x"}]}]}
+        roles = read_board(watch.workday, "intel", "wd1", "External", feed=[facets, page(45, 20), page(0, 20), page(0, 5)])
+        self.assertEqual(len(roles), 45)
+
+    def test_amazon_adds_the_country(self):
+        feed = [{"jobs": [{"title": "QA", "job_path": "/1", "city": "Or Yehuda"}]}, {"jobs": []}, {"jobs": []}]
+        self.assertEqual(read_board(watch.amazon, feed=feed), [("QA", "Or Yehuda, Israel")])
+
+    def test_greenhouse_role_without_a_place_does_not_stop_the_board(self):
+        jobs = [{"id": 1, "title": "A", "absolute_url": "u", "location": None},
+                {"id": 2, "title": "B", "absolute_url": "u", "location": {"name": "Haifa"}}]
+        self.assertEqual(read_board(watch.greenhouse, "x", feed=[{"jobs": jobs}]), [("A", None), ("B", "Haifa")])
+
+    def test_lever(self):
+        feed = [[{"text": "QA", "categories": {"location": "Haifa"}, "hostedUrl": "u"}]]
+        self.assertEqual(read_board(watch.lever, "x", feed=feed), [("QA", "Haifa")])
+
+    def test_ashby(self):
+        feed = [{"jobs": [{"title": "QA", "location": "Haifa", "jobUrl": "u"}]}]
+        self.assertEqual(read_board(watch.ashby, "x", feed=feed), [("QA", "Haifa")])
+
+    def test_comeet_adds_the_country_to_an_office_name(self):
+        jobs = [{"name": "QA", "location": {"name": "HQ", "country": "IL"}, "url_comeet_hosted_page": "u"}]
+        page = f"<script>COMPANY_POSITIONS_DATA = {json.dumps(jobs)};</script>"
+        self.assertEqual(read_board(watch.comeet, "x/1", page=page), [("QA", "HQ, Israel")])
+
+    def test_plarium_counts_remote_places(self):
+        job = {"slug": "s", "title": "QA", "link": {"as": "/1"}, "location": ["Warsaw"], "remoteLocation": ["Israel"]}
+        piece = json.dumps(json.dumps(job, separators=(",", ":")))
+        self.assertEqual(read_board(watch.plarium, page=f"self.__next_f.push([1,{piece}])"), [("QA", "Warsaw, Israel")])
+
+
+class Telegram(unittest.TestCase):
+    def run_with(self, count):
+        """One run with roles 0..count-1 on the page. Returns how many messages went out."""
+        jobs = [{"title": "t", "company": "c", "city": "x", "category": "y", "url": f"u{i}"} for i in range(count)]
+        with open(self.jobs, "w", encoding="utf-8") as f:
+            json.dump({"jobs": jobs}, f)
+        with mock.patch.object(notify, "send") as send, contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}):
+            notify.main(["--jobs", self.jobs, "--seen", self.seen])
+        return send.call_count
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.jobs, self.seen = (os.path.join(folder.name, name) for name in ("jobs.json", "seen.json"))
+        self.run_with(0)  # the first run only fills seen.json
+
+    def test_a_role_that_comes_back_is_not_sent_again(self):
+        self.assertEqual([self.run_with(1), self.run_with(0), self.run_with(1)], [1, 0, 0])
+
+    def test_at_most_twenty_messages_per_run(self):
+        self.assertEqual(self.run_with(30), 20)
+
+
+# Runs the page's own script on a pretend page, then prints what the list shows after each step.
+PAGE = """
+const make = () => ({ children: [], setAttribute() {}, append(...x) { this.children.push(...x); },
+  replaceChildren(...x) { this.children = x; }, addEventListener(name, f) { this[name] = f; } });
+const parts = {}, part = id => parts[id] = parts[id] || make();
+const page = { getElementById: part, createElement: make };
+const [script, jobs] = JSON.parse(require("fs").readFileSync(0, "utf8"));
+new Function("document", "fetch", script)(page, async () => ({ ok: true, json: async () => ({ jobs }) }));
+setTimeout(() => {
+  const titles = () => part("list").children.map(li => li.children[0] ? li.children[0].children[0].textContent : "none");
+  const links = part("list").children.map(li => li.children.length > 1);
+  const all = titles();
+  part("q").input({ target: { value: " QA " } });
+  const search = titles();
+  part("q").input({ target: { value: "" } });
+  part("cities").children.find(b => b.textContent === "Haifa").onclick();
+  console.log(JSON.stringify({ all, links, search, haifa: titles() }));
+}, 50);
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "needs node")
+class Page(unittest.TestCase):
+    def test_links_search_and_city_filter(self):
+        jobs = [{"title": title, "company": "c", "city": city, "category": "x", "first_seen": "d", "url": url}
+                for title, city, url in (("QA Student", "Haifa", "https://example.com"),
+                                         ("Developer", "Netanya", "javascript:alert(1)"))]
+        with open(os.path.join(HERE, "docs", "index.html"), encoding="utf-8") as f:
+            script = re.search(r"<script>(.*)</script>", f.read(), re.S)[1]
+        out = subprocess.run(["node", "-e", PAGE], input=json.dumps([script, jobs]), capture_output=True,
+                             encoding="utf-8", timeout=30, check=True).stdout
+        self.assertEqual(json.loads(out), {"all": ["QA Student", "Developer"], "links": [True, False],
+                                           "search": ["QA Student"], "haifa": ["QA Student"]})
+
+
+if __name__ == "__main__":
+    unittest.main()

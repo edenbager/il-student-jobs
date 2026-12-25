@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}  # the newest commit, also for a "Re-run" or a run that waited its turn
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

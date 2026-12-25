@@ -84,6 +84,20 @@ class CommitStep(unittest.TestCase):
         self.assertNotEqual(self.commit_step().returncode, 0)
         self.assertEqual(self.git("server", "rev-parse", "main"), before)
 
+    def test_a_run_started_again_does_not_undo_the_first_try(self):
+        """"Re-run" on GitHub keeps the commit the run began with. Without a `ref` the checkout takes that old commit,
+        so the roles already sent look new and the commit step meets a conflict."""
+        first = self.git("robot", "rev-parse", "HEAD").strip()
+        self.write("robot", "docs/jobs.json", json.dumps({"count": 2}))
+        self.write("robot", "state/seen.json", '["sent"]')
+        self.assertEqual(self.commit_step().returncode, 0)
+        checkout = WORKFLOW.split("actions/checkout", 1)[1].split("- uses", 1)[0]
+        self.git("robot", "reset", "-q", "--hard", "origin/main" if "ref: ${{ github.ref }}" in checkout else first)
+        self.write("robot", "docs/jobs.json", json.dumps({"count": 3}))
+        again = self.commit_step()
+        self.assertEqual(again.returncode, 0, again.stdout + again.stderr)
+        self.assertEqual(json.loads(self.on_server("docs/jobs.json")), {"count": 3})
+
     def test_nothing_new_is_not_an_error(self):
         self.assertEqual(self.commit_step().returncode, 0)
 

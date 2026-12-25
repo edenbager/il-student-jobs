@@ -8,7 +8,9 @@ import re
 import shutil
 import subprocess
 import tempfile
+import traceback
 import unittest
+import urllib.error
 from unittest import mock
 
 import export_site
@@ -132,6 +134,59 @@ class Telegram(unittest.TestCase):
         with mock.patch.object(notify.urllib.request, "urlopen", return_value=io.StringIO('{"ok": false}')):
             with self.assertRaises(RuntimeError):
                 notify.send("t", "c", "text")
+
+    def write_page(self, count):
+        """Put the same roles on the page without a run."""
+        jobs = [{"title": "t", "company": "c", "city": "x", "category": "y", "url": f"u{i}"} for i in range(count)]
+        with open(self.jobs, "w", encoding="utf-8") as f:
+            json.dump({"jobs": jobs}, f)
+
+    def test_a_failure_halfway_sends_no_role_twice(self):
+        sent = []
+
+        def fails_on_the_third(token, chat_id, text):
+            if len(sent) == 2:
+                raise RuntimeError("Telegram is down")
+            sent.append(text)
+        self.write_page(4)
+        with mock.patch.object(notify, "send", fails_on_the_third), \
+                mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}):
+            with self.assertRaises(RuntimeError):
+                notify.main(["--jobs", self.jobs, "--seen", self.seen])
+        self.assertEqual(self.run_with(4), 2)  # the two that did not go out
+
+    def test_a_missing_token_stops_before_anything_is_marked_sent(self):
+        self.write_page(1)
+        for token, chat_id in (("", "c"), ("t", ""), ("\n", "c")):
+            with self.subTest((token, chat_id)), mock.patch.object(notify, "send") as send, \
+                    mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": token, "TELEGRAM_CHAT_ID": chat_id}):
+                with self.assertRaises(SystemExit):
+                    notify.main(["--jobs", self.jobs, "--seen", self.seen])
+                send.assert_not_called()
+        self.assertEqual(self.run_with(1), 1)
+
+    def test_a_line_break_after_the_token_is_dropped(self):
+        self.write_page(1)
+        with mock.patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "123:SECRET\n", "TELEGRAM_CHAT_ID": "c\n"}), \
+                mock.patch.object(notify, "send") as send, contextlib.redirect_stdout(io.StringIO()):
+            notify.main(["--jobs", self.jobs, "--seen", self.seen])
+        self.assertEqual(send.call_args.args[:2], ("123:SECRET", "c"))
+
+    def test_an_error_never_shows_the_token(self):
+        # A line break inside the token: Python's own error shows the whole address.
+        broken = "123:" + "ABC" + "\nDEF"  # in pieces: a traceback also shows this file's lines
+        try:
+            notify.send(broken, "c", "text")
+        except Exception:
+            self.assertNotIn("123:ABC", traceback.format_exc())
+        else:
+            self.fail("a broken token must be an error")
+
+    def test_an_error_says_what_telegram_answered(self):
+        refused = urllib.error.HTTPError("https://api.telegram.org/botSECRET/", 401, "Unauthorized", {}, io.BytesIO())
+        with mock.patch.object(notify.urllib.request, "urlopen", side_effect=refused):
+            with self.assertRaisesRegex(RuntimeError, "401 Unauthorized"):
+                notify.send("SECRET", "c", "text")
 
     def test_at_most_twenty_messages_per_run(self):
         self.assertEqual(self.run_with(30), 20)

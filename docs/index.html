@@ -6,9 +6,9 @@
 <title>IL Student Jobs: student and junior tech roles in Israel</title>
 <meta name="description" content="Student, intern and junior tech roles in Israel, read straight from company job boards several times a day. Backend, QA automation, support and NOC, AI and data.">
 <style>
-  :root { --bg:#f7f6f2; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#1f5eff; --pill:#ecebe5; }
+  :root { --bg:#f7f6f2; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#1f5eff; --on-accent:#ffffff; --pill:#ecebe5; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#141413; --card:#1e1e1c; --ink:#ecebe5; --muted:#a3a29b; --line:#33332f; --accent:#7ea2ff; --pill:#2a2a27; }
+    :root { --bg:#141413; --card:#1e1e1c; --ink:#ecebe5; --muted:#a3a29b; --line:#33332f; --accent:#7ea2ff; --on-accent:#141413; --pill:#2a2a27; }
   }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
@@ -18,14 +18,14 @@
   .banner { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
             background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:16px; }
   .banner b { display:block; }
-  .banner a.btn { background:var(--accent); color:#fff; text-decoration:none; padding:8px 14px; border-radius:8px; font-weight:600; }
+  .banner a.btn { background:var(--accent); color:var(--on-accent); text-decoration:none; padding:8px 14px; border-radius:8px; font-weight:600; }
   .banner .soon { color:var(--muted); font-size:.9rem; }
   input[type=search] { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px;
                        background:var(--card); color:var(--ink); margin-bottom:10px; }
   .pills { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
   .pills button { font:inherit; font-size:.88rem; border:1px solid var(--line); background:var(--pill); color:var(--ink);
                   border-radius:999px; padding:4px 11px; cursor:pointer; }
-  .pills button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .pills button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
   .meta { color:var(--muted); font-size:.88rem; margin:10px 0; }
   ul { list-style:none; padding:0; margin:0; }
   li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:8px;
@@ -86,10 +86,14 @@ function setBanner() {
 function pills(container, values, key) {
   container.replaceChildren(...["All", ...values].map(v => {
     const b = el("button", { type: "button" }, v);
-    b.setAttribute("aria-pressed", String(state[key] === v));
     b.onclick = () => { state[key] = v; render(); };
     return b;
   }));
+}
+
+function markPressed(container, key) {
+  // The buttons stay the same ones, so a click does not lose the keyboard focus.
+  [...container.children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === state[key])));
 }
 
 function counted(key) {
@@ -99,8 +103,8 @@ function counted(key) {
 }
 
 function render() {
-  pills($("cats"), counted("category"), "cat");
-  pills($("cities"), counted("city"), "city");
+  markPressed($("cats"), "cat");
+  markPressed($("cities"), "city");
   const q = state.q.trim().toLowerCase();
   const shown = state.jobs.filter(j =>
     (state.cat === "All" || j.category === state.cat) &&
@@ -126,6 +130,8 @@ fetch("jobs.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     state.jobs = Array.isArray(data.jobs) ? data.jobs : [];
+    pills($("cats"), counted("category"), "cat");
+    pills($("cities"), counted("city"), "city");
     if (data.generated_at) state.updated = ` · updated ${data.generated_at.slice(0, 16).replace("T", " ")} UTC`;
     const failed = (data.boards_failed || []).length;
     if (failed) state.updated += ` · ${data.boards_total - failed} of ${data.boards_total} job boards read this time`;

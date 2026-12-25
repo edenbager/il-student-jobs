@@ -289,6 +289,41 @@ class Page(unittest.TestCase):
         self.assertEqual(json.loads(out), {"all": ["QA Student", "Developer"], "links": [True, False],
                                            "search": ["QA Student"], "haifa": ["QA Student"]})
 
+    def test_a_click_filters_and_keeps_the_same_buttons(self):
+        """A new button in place of the old one loses the keyboard focus."""
+        steps = """setTimeout(() => {
+          for (const [id, name] of [["cities", "Haifa"], ["cats", "QA"]]) {
+            const buttons = [...part(id).children];
+            buttons.find(b => b.textContent === name).onclick();
+            console.log(buttons.every((b, i) => b === part(id).children[i]), part("list").children.length);
+          }
+        }, 50);"""
+        with open(os.path.join(HERE, "docs", "index.html"), encoding="utf-8") as f:
+            script = re.search(r"<script>(.*)</script>", f.read(), re.S)[1]
+        jobs = [{"title": "t", "company": "c", "city": city, "category": category, "first_seen": "d", "url": "u"}
+                for city, category in (("Haifa", "QA"), ("Haifa", "Data"), ("Netanya", "QA"))]
+        out = subprocess.run(["node", "-e", PAGE.split("setTimeout")[0] + steps], input=json.dumps([script, jobs]),
+                             capture_output=True, encoding="utf-8", timeout=30, check=True).stdout
+        self.assertEqual(out.split(), ["true", "2", "true", "1"])  # Haifa, then QA in Haifa
+
+
+class Colors(unittest.TestCase):
+    def test_text_on_the_accent_color_is_readable(self):
+        """WCAG asks for a contrast of at least 4.5 between small text and what is behind it."""
+        def light(color):
+            parts = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            r, g, b = (p / 12.92 if p <= 0.04045 else ((p + 0.055) / 1.055) ** 2.4 for p in parts)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        with open(os.path.join(HERE, "docs", "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertEqual(page.count("background:var(--accent)"), page.count("color:var(--on-accent)"))
+        themes = re.findall(r"--accent:(#\w{6}); --on-accent:(#\w{6})", page)
+        self.assertEqual(len(themes), 2)  # light and dark
+        for accent, text in themes:
+            low, high = sorted((light(accent), light(text)))
+            with self.subTest(accent):
+                self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,15 +1,17 @@
 {
- "generated_at": "2026-12-25T13:02:09+00:00",
+ "generated_at": "2026-12-25T22:27:55+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
-  "nvidia: CalledProcessError",
-  "hp: CalledProcessError",
-  "motorolasolutions: CalledProcessError",
-  "amat: CalledProcessError",
-  "kla: CalledProcessError",
-  "broadcom: CalledProcessError",
-  "oligo: CalledProcessError"
+  "nvidia: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "intel: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "marvell: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "hp: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "motorolasolutions: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "amat: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "kla: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "broadcom: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "oligo: CalledProcessError (curl: (22) The requested URL returned error: 404)"
  ],
  "count": 45,
  "jobs": [
@@ -373,5 +375,9 @@
    "url": "https://www.amazon.jobs/en/jobs/10592105/2027-software-dev-engineer-intern-haifa-israel",
    "first_seen": "2026-11-30"
   }
- ]
+ ],
+ "boards_last_read": {
+  "intel": "2026-12-25T13:02:09+00:00",
+  "marvell": "2026-12-25T13:02:09+00:00"
+ }
 }

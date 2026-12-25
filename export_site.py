@@ -103,8 +103,13 @@ def company_name(board):
     return COMPANY_NAMES.get(board, board.replace("-", " ").title())
 
 
+def role_id(url):
+    """The url, without the title that Comeet writes into it: a renamed role is still the same role."""
+    return re.sub(r"(comeet\.com/jobs/[^/]+/[^/]+)/[^/]+/", r"\1/", url)
+
+
 def to_jobs(roles, previous, today):
-    """roles: (company, title, location, url) tuples. previous: {url: first_seen} from the last run.
+    """roles: (company, title, location, url) tuples. previous: {role_id: first_seen} from the last run.
     Returns the kept roles as dicts, newest first, one per url."""
     jobs = {}
     for company, title, location, url in roles:
@@ -112,7 +117,7 @@ def to_jobs(roles, previous, today):
         if not url or url in jobs or not url.startswith(("https://", "http://")) or not suitable(title, location):
             continue
         jobs[url] = {"company": company_name(company), "title": title, "category": category(title),
-                     "city": city_of(title, location), "url": url, "first_seen": previous.get(url, today)}
+                     "city": city_of(title, location), "url": url, "first_seen": previous.get(role_id(url), today)}
     return newest_first(jobs.values())
 
 
@@ -186,9 +191,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     roles, failed, boards_total = live_roles() if args.live else fixture_roles(args.fixture)
+    if args.live and len(failed) == boards_total:
+        # Fail, so the run turns red. Otherwise the page would be empty after KEEP_DAYS days and nobody would know.
+        raise SystemExit(f"No job board could be read, {args.out} is unchanged. First error: {failed[0]}")
     now = datetime.datetime.now(datetime.timezone.utc)
     old = load_old(args.out)
-    first_seen = {j["url"]: j["first_seen"] for j in old.get("jobs", [])}  # a role keeps its first date
+    first_seen = {role_id(j["url"]): j["first_seen"] for j in old.get("jobs", [])}  # a role keeps its first date
     jobs = to_jobs(roles, first_seen, now.date().isoformat())
     kept, last_read = keep_unread(old, failed, now)
     read = {j["url"] for j in jobs}

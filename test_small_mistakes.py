@@ -193,6 +193,12 @@ class Telegram(unittest.TestCase):
     def test_a_role_that_comes_back_is_not_sent_again(self):
         self.assertEqual([self.run_with(1), self.run_with(0), self.run_with(1)], [1, 0, 0])
 
+    def test_a_renamed_comeet_role_is_not_sent_again(self):
+        seen = ["https://www.comeet.com/jobs/drivenets/72.006/qa-e2e-engineer/51.859"]
+        renamed, other = ({"url": f"https://www.comeet.com/jobs/drivenets/72.006/qa-e2e-engineer--aco/{number}"}
+                          for number in ("51.859", "52.000"))
+        self.assertEqual(notify.new_jobs([renamed, other], seen), [other])
+
     def test_a_refused_message_is_an_error(self):
         with mock.patch.object(notify.urllib.request, "urlopen", return_value=io.StringIO('{"ok": false}')):
             with self.assertRaises(RuntimeError):

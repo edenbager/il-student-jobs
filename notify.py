@@ -13,6 +13,8 @@ import os
 import urllib.parse
 import urllib.request
 
+from export_site import role_id
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 JOBS = os.path.join(HERE, "docs", "jobs.json")
 SEEN = os.path.join(HERE, "state", "seen.json")
@@ -33,8 +35,8 @@ def save_seen(path, urls):
 
 
 def new_jobs(jobs, seen):
-    seen = set(seen)
-    return [j for j in jobs if j["url"] not in seen]
+    seen = {role_id(url) for url in seen}
+    return [j for j in jobs if role_id(j["url"]) not in seen]
 
 
 def message(job):

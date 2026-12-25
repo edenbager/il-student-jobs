@@ -58,6 +58,25 @@ class FailedBoards(unittest.TestCase):
             self.assertIn(URL, self.scan(day, dead))
         self.assertNotIn(URL, self.scan(9, dead))
 
+    def test_a_scan_that_reads_no_board_is_an_error_and_keeps_the_page(self):
+        self.scan(1, works)
+        with open(self.out, encoding="utf-8") as f:
+            before = f.read()
+        with mock.patch(f"{__name__}.other", dead), self.assertRaises(SystemExit):
+            self.scan(20, dead)
+        with open(self.out, encoding="utf-8") as f:
+            self.assertEqual(f.read(), before)
+
+    def test_a_renamed_comeet_role_keeps_its_date(self):
+        """Comeet writes the title into the address. This happened on 3 and 22 December 2026."""
+        def date(day, address):
+            url = "https://www.comeet.com/jobs/drivenets/72.006/" + address
+            role = ("drivenets", "QA E2E Engineer", "Ra'anana, Israel", url, None)
+            return self.scan(day, lambda: iter([role]))[url]
+        date(1, "qa-e2e-engineer/51.859")
+        self.assertEqual(date(3, "qa-e2e-engineer--aco/51.859"), "2026-12-01")
+        self.assertEqual(date(4, "qa-e2e-engineer--aco/52.000"), "2026-12-04")  # another role with the same name
+
     def test_a_role_the_board_really_closed_goes_at_once(self):
         def empty():
             return iter(())

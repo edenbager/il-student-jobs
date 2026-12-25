@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IL Student Jobs: student and junior tech roles in Israel</title>
-<meta name="description" content="Student, intern and junior tech roles in Israel, read straight from company job boards every 6 hours. Backend, QA automation, support and NOC, AI and data.">
+<meta name="description" content="Student, intern and junior tech roles in Israel, read straight from company job boards several times a day. Backend, QA automation, support and NOC, AI and data.">
 <style>
   :root { --bg:#f7f6f2; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#1f5eff; --pill:#ecebe5; }
   @media (prefers-color-scheme: dark) {
@@ -41,10 +41,10 @@
 <body>
 <main>
   <h1>IL Student Jobs</h1>
-  <p class="sub">Student, intern and junior tech roles in Israel, read straight from company job boards every 6 hours.</p>
+  <p class="sub">Student, intern and junior tech roles in Israel, read straight from company job boards several times a day.</p>
 
   <div class="banner" id="banner">
-    <div><b>Instant Telegram Alerts (Pro)</b><span class="d">Get each new role in Telegram when the 6-hour scan finds it.</span></div>
+    <div><b>Instant Telegram Alerts (Pro)</b><span class="d">Get each new role in Telegram when the scan finds it.</span></div>
     <span id="bannerAction"></span>
   </div>
 
@@ -61,7 +61,7 @@
 const PAYMENT_URL = "";
 const TELEGRAM_URL = "";
 
-const state = { jobs: [], q: "", cat: "All", city: "All" };
+const state = { jobs: [], updated: "", q: "", cat: "All", city: "All" };
 const $ = id => document.getElementById(id);
 
 function safeUrl(u) {
@@ -117,7 +117,7 @@ function render() {
     return li;
   }));
   if (!shown.length) $("list").append(el("li", { className: "empty" }, "No roles match. Try another filter."));
-  $("meta").textContent = `${shown.length} of ${state.jobs.length} roles`;
+  $("meta").textContent = `${shown.length} of ${state.jobs.length} roles${state.updated}`;
 }
 
 setBanner();
@@ -126,8 +126,10 @@ fetch("jobs.json", { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     state.jobs = Array.isArray(data.jobs) ? data.jobs : [];
+    if (data.generated_at) state.updated = ` · updated ${data.generated_at.slice(0, 16).replace("T", " ")} UTC`;
+    const failed = (data.boards_failed || []).length;
+    if (failed) state.updated += ` · ${data.boards_total - failed} of ${data.boards_total} job boards read this time`;
     render();
-    if (data.generated_at) $("meta").textContent += ` · updated ${data.generated_at.slice(0, 16).replace("T", " ")} UTC`;
   })
   .catch(() => { $("meta").textContent = "Could not load jobs.json. Open this page through a web server, not as a file."; });
 </script>

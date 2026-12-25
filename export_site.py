@@ -19,6 +19,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "job-watch")]
 import watch  # noqa: E402
 
 OUT = os.path.join(HERE, "docs", "jobs.json")
+KEEP_DAYS = 7  # how long the roles of a board that can't be read stay on the page
 
 # A role is kept when its title says it is for students or juniors, or when it is an
 # entry-type role (QA, NOC, support, automation) that does not ask for a senior person.
@@ -96,11 +97,11 @@ def to_jobs(roles, previous, today):
     jobs = {}
     for company, title, location, url in roles:
         title = (title or "").strip()
-        if url in jobs or not url.startswith(("https://", "http://")) or not suitable(title, location):
+        if not url or url in jobs or not url.startswith(("https://", "http://")) or not suitable(title, location):
             continue
         jobs[url] = {"company": company_name(company), "title": title, "category": category(title),
                      "city": city_of(title, location), "url": url, "first_seen": previous.get(url, today)}
-    return sorted(jobs.values(), key=lambda j: (j["first_seen"], j["company"], j["title"]), reverse=True)
+    return newest_first(jobs.values())
 
 
 def sources():
@@ -121,8 +122,24 @@ def live_roles():
             # Keep the roles of a board only when the whole board was read.
             roles += [(c, t, loc, link) for c, t, loc, link, _ in source()]
         except watch.FEED_ERRORS as error:
-            failed.append(f"{name}: {type(error).__name__}")
+            detail = (getattr(error, "stderr", None) or "").strip()  # curl's own words, such as "error: 429"
+            failed.append(f"{name}: {type(error).__name__}" + (f" ({detail})" if detail else ""))
     return roles, failed, len(boards)
+
+
+def keep_unread(old, failed, now):
+    """A board that failed this time has not closed its roles. Return its roles from the last file and
+    {board: when it was last read}, for boards read in the last KEEP_DAYS days."""
+    last_read, companies = {}, set()
+    for board in (line.split(":")[0] for line in failed):
+        when = old.get("boards_last_read", {}).get(board)
+        if when is None:
+            was_failed = any(line.split(":")[0] == board for line in old.get("boards_failed", []))
+            when = None if was_failed else old.get("generated_at")
+        if when and now - datetime.datetime.fromisoformat(when) <= datetime.timedelta(days=KEEP_DAYS):
+            last_read[board] = when
+            companies.add(company_name(board.split("/")[0]))  # Comeet boards look like "port/59.004"
+    return [j for j in old.get("jobs", []) if j["company"] in companies], last_read
 
 
 def fixture_roles(path):
@@ -136,12 +153,16 @@ def payload(jobs, source, boards_total, failed, now):
             "boards_failed": failed, "count": len(jobs), "jobs": jobs}
 
 
-def load_previous(path):
-    """{url: first_seen} from the last jobs.json, so a role keeps its first date."""
+def load_old(path):
+    """The last jobs.json, or an empty one on the first run."""
     if not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as f:
-        return {j["url"]: j["first_seen"] for j in json.load(f).get("jobs", [])}
+        return json.load(f)
+
+
+def newest_first(jobs):
+    return sorted(jobs, key=lambda j: (j["first_seen"], j["company"], j["title"]), reverse=True)
 
 
 def main(argv=None):
@@ -154,9 +175,16 @@ def main(argv=None):
 
     roles, failed, boards_total = live_roles() if args.live else fixture_roles(args.fixture)
     now = datetime.datetime.now(datetime.timezone.utc)
-    jobs = to_jobs(roles, load_previous(args.out), now.date().isoformat())
+    old = load_old(args.out)
+    first_seen = {j["url"]: j["first_seen"] for j in old.get("jobs", [])}  # a role keeps its first date
+    jobs = to_jobs(roles, first_seen, now.date().isoformat())
+    kept, last_read = keep_unread(old, failed, now)
+    read = {j["url"] for j in jobs}
+    jobs = newest_first(jobs + [j for j in kept if j["url"] not in read])
     data = payload(jobs, "live" if args.live else "fixture", boards_total, failed,
                    now.isoformat(timespec="seconds"))
+    if last_read:
+        data["boards_last_read"] = last_read
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

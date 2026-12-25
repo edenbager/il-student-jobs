@@ -75,7 +75,7 @@ ISRAEL = re.compile(r"israel|tel[ -]?aviv|herzl|petah|petach|ramat|ra.?anana|hai
 
 def read(url, *options):
     """Download one web address with curl and return its text."""
-    return subprocess.run(["curl", "-s", "--fail", "-m", "40", *options, url],
+    return subprocess.run(["curl", "-sS", "--fail", "-m", "40", *options, url],
                           capture_output=True, encoding="utf-8", check=True).stdout
 
 
@@ -322,7 +322,7 @@ def plarium():
 
 
 # What a dead site or a changed feed raises.
-FEED_ERRORS = (subprocess.CalledProcessError, ValueError, KeyError, TypeError)
+FEED_ERRORS = (subprocess.CalledProcessError, ValueError, KeyError, TypeError, AttributeError)
 
 
 def collect(sources, seen):

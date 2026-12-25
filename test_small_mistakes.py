@@ -130,7 +130,7 @@ class TitleRules(unittest.TestCase):
         self.assertEqual([j["title"] for j in export_site.to_jobs(roles, {}, "d")], ["QA Engineer"])
 
     def test_software_words_without_engineer_are_software(self):
-        for title in ("SW Student", "Frontend Intern", "SRE Student", "Web Development Intern"):
+        for title in ("SW Student", "Frontend Intern", "Back End Intern", "SRE Student", "Web Development Intern"):
             with self.subTest(title):
                 self.assertEqual(export_site.category(title), "Backend/SW")
 

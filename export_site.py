@@ -22,8 +22,8 @@ KEEP_DAYS = 7  # how long the roles of a board that can't be read stay on the pa
 
 # A role is kept when its title says it is for students or juniors, or when it is an
 # entry-type role (QA, NOC, support, automation) that does not ask for a senior person.
-ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|grad|entry[- ]level|entry)\b", re.I)
-# "Interns" is here and not above: "Team Lead, Interns Program" is not a role for an intern.
+ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|grad|entry)\b", re.I)
+# "Interns" is here and not above: "Head of Students IT Programs" is not a role for a student.
 ENTRY_TYPE = re.compile(r"\b(qa|noc|support|automation|students|interns|graduates)\b", re.I)
 SENIOR = re.compile(r"\b(senior|sr|experienced|lead|leader|principal|staff|manager|head|director|architect|vp|"
                     r"ii|iii|iv|tier[ -]?3)\b", re.I)  # "Engineer III", "Tier 3": not entry level
@@ -38,8 +38,8 @@ CATEGORIES = [
     ("QA/Automation", re.compile(r"\bqa\b|quality|\btest|automation|verification|validation", re.I)),
     ("Support/NOC", re.compile(r"support|\bnoc\b|help ?desk|\bit\b|technician", re.I)),
     ("AI/Data", re.compile(r"\bai\b|\bml\b|machine learning|data|algorithm|computer vision|\bnlp\b", re.I)),
-    ("Backend/SW", re.compile(r"software|\bsw\b|developer|backend|back-end|front[- ]?end|full[- ]?stack|engineer|devops|cloud|"
-                              r"programmer|firmware|embedded|\bsre\b|web develop", re.I)),
+    ("Backend/SW", re.compile(r"software|\bsw\b|developer|back[- ]?end|front[- ]?end|full[- ]?stack|engineer|devops|"
+                              r"cloud|programmer|firmware|embedded|\bsre\b|web develop", re.I)),
 ]
 
 CITIES = [

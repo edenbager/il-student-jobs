@@ -1,10 +1,10 @@
 """Build docs/jobs.json: student and junior tech roles in Israel, for the static job board.
 
 Usage:
-    python3 export_site.py --live               # scan the job boards that job-watch reads
+    python3 export_site.py --live               # scan the job boards
     python3 export_site.py --fixture FILE.json  # offline: read raw roles from a file
 
-The board readers come from job-watch/watch.py, so a fix there fixes this site too.
+The board readers are in watch.py.
 """
 import argparse
 import datetime
@@ -14,8 +14,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# watch.py sits next to this file in the published repo, and in ../job-watch in Eden's workspace.
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "job-watch")]
+sys.path.insert(0, HERE)  # watch.py sits next to this file
 import watch  # noqa: E402
 
 OUT = os.path.join(HERE, "docs", "jobs.json")
@@ -105,7 +104,7 @@ def to_jobs(roles, previous, today):
 
 
 def sources():
-    """The same list of boards job-watch reads (watch.main builds it the same way)."""
+    """(name, reader) for every board in watch.py."""
     result = [("amazon", watch.amazon), ("plarium", watch.plarium)]
     result += [(c, lambda c=c, s=s, n=n: watch.workday(c, s, n)) for c, s, n in watch.WORKDAY]
     for boards, reader in ((watch.GREENHOUSE, watch.greenhouse), (watch.LEVER, watch.lever),

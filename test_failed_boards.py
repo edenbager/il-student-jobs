@@ -1,4 +1,4 @@
-"""Offline tests: what the page shows when a job board can't be read."""
+"""Offline tests: what the page shows when a job board can't be read, or says little."""
 import contextlib
 import datetime
 import io
@@ -79,6 +79,14 @@ class FailedBoards(unittest.TestCase):
         old = {"generated_at": "2026-12-01T00:00:00+00:00", "jobs": [{"company": "VAST Data", "url": URL}]}
         kept, _ = export_site.keep_unread(old, ["vastdata/43.001: ValueError"], now)
         self.assertEqual(len(kept), 1)
+
+    def test_workday_city_comes_from_the_address(self):
+        feed = [{"facets": [{"facetParameter": "c", "values": [{"descriptor": "Israel", "id": "x"}]}]},
+                {"total": 1, "jobPostings": [{"title": "Haifa QA Intern", "locationsText": "2 Locations",
+                                              "externalPath": "/job/IL---Petah-Tikva/Haifa-QA-Intern_1"}]}]
+        with mock.patch.object(export_site.watch, "fetch", side_effect=feed):
+            location = next(export_site.watch.workday("marvell", "wd1", "Careers"))[2]
+        self.assertEqual(export_site.city(location), "Petah Tikva")
 
     def test_the_reason_curl_gives_is_kept(self):
         def refused():

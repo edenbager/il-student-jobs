@@ -120,7 +120,9 @@ def workday(company, server, site):
                 total = page.get("total", 0)
             for j in page.get("jobPostings", []):
                 path = j.get("externalPath", "")
-                where = "Israel" if country else j.get("locationsText", "")
+                where = j.get("locationsText") or ""
+                if country:  # already filtered to Israel. The city can be only in the address: /job/IL---Petah-Tikva/...
+                    where += " " + "/".join(path.split("/")[:3]).replace("-", " ") + ", Israel"
                 if not ISRAEL.search(where):  # "2 Locations": the place is only in the web address
                     where = path
                 yield (company, j.get("title", ""), where, f"{base}/{site}{path}",

@@ -48,6 +48,69 @@ class TitleRules(unittest.TestCase):
     def test_tier_1_is_not_senior(self):
         self.assertTrue(export_site.suitable("NOC Tier-1/Tier-2 Engineer", "Haifa, Israel"))
 
+    def test_tier_2_is_senior_unless_the_role_is_also_tier_1(self):
+        for title in ("Support Engineer Tier 2", "Support Engineer Tier-2", "Support Engineer Tier2",
+                      "NOC Tier-2/Tier-3 Engineer", "NOC Tier-1/Tier-2/Tier-3 Engineer"):
+            with self.subTest(title):
+                self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
+        for title in ("NOC Tier 1/Tier 2 Engineer", "NOC Tier-1 / Tier-2 Engineer", "NOC Tier 1/2 Engineer"):
+            with self.subTest(title):
+                self.assertTrue(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_every_senior_word_counts(self):
+        for word in ("Senior", "Sr", "Lead", "Leader", "Principal", "Staff", "Manager", "Head", "Director",
+                     "Architect", "VP", "II", "III", "IV"):
+            with self.subTest(word):
+                self.assertFalse(export_site.suitable(f"QA {word}", "Haifa, Israel"))
+
+    def test_running_a_student_program_is_not_a_student_role(self):
+        for title in ("Software Team Lead - Internship Program", "Senior Software Engineer (Graduate Programs)",
+                      "Student Programs Manager", "Student Programs Manager, Software",
+                      "Head of Software, Intern Programme"):
+            with self.subTest(title):
+                self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_a_student_role_with_a_senior_word_stays(self):
+        for title in ("Associate Solutions Architect Internship 2027", "Solutions Architect - Graduate Program",
+                      "Software Engineer - Graduate Program", "Data Program Manager Intern",
+                      "QA & Operations Manager (Entry-level)", "Student Program Lead Intern, Data"):
+            with self.subTest(title):
+                self.assertTrue(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_short_and_split_tech_words_count(self):
+        for title in ("ML Engineer Intern", "NLP Research Intern", "SW Engineer Student", "Frontend Engineer Intern",
+                      "Front-End Engineer Intern", "Back End Engineer Intern", "Help Desk Student",
+                      "Helpdesk Student", "Junior Salesforce Developer",
+                      "Hardware Engineer Student", "VLSI Student", "Chip Design Student", "ASIC Design Intern",
+                      "FPGA Engineer Student", "Board Design Student"):
+            with self.subTest(title):
+                self.assertTrue(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_the_new_tech_words_let_no_other_field_in(self):
+        for title in ("HTML Copywriter Intern", "Basic Accounting Student", "Onboarding Student",
+                      "Dashboard Designer Student", "Board of Directors Intern", "Front Desk Student",
+                      "Hardware Sales Intern", "Hardware Buyer Student", "Hardware Mechanical Engineer Student",
+                      "Presales Software Engineer, Junior", "Salesforce Sales Data Intern",
+                      "Salesforce Account Student", "ML Engineer", "Hardware Engineer", "Frontend Engineer",
+                      "Senior Chip Designer"):
+            with self.subTest(title):
+                self.assertFalse(export_site.suitable(title, "Haifa, Israel"))
+
+    def test_every_other_field_stays_out(self):
+        for word in ("PhD", "MBA", "Legal", "Mechanical", "Chemical", "Materials", "Industrial", "Practical Engineer",
+                     "Marketing", "Sales", "Supply Chain", "Buyer", "Finance", "Accounting", "HR", "Human Resources"):
+            with self.subTest(word):
+                self.assertFalse(export_site.suitable(f"{word} Data Student", "Haifa, Israel"))
+
+    def test_a_link_that_comes_twice_is_one_role(self):
+        roles = [("nice", title, "Haifa, Israel", "https://example.com/1") for title in ("QA Engineer", "QA Student")]
+        self.assertEqual([j["title"] for j in export_site.to_jobs(roles, {}, "d")], ["QA Engineer"])
+
+    def test_software_words_without_engineer_are_software(self):
+        for title in ("SW Student", "Frontend Intern"):
+            with self.subTest(title):
+                self.assertEqual(export_site.category(title), "Backend/SW")
+
     def test_data_comes_before_software(self):
         self.assertEqual(export_site.category("Data Engineer Student"), "AI/Data")
 

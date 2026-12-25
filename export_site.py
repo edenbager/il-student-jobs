@@ -26,14 +26,19 @@ ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]le
 # "Interns" is here and not above: "Team Lead, Interns Program" is not a role for an intern.
 ENTRY_TYPE = re.compile(r"\b(qa|noc|support|automation|students|interns|graduates)\b", re.I)
 SENIOR = re.compile(r"\b(senior|sr|lead|leader|principal|staff|manager|head|director|architect|vp|"
-                    r"ii|iii|iv|tier ?2|tier[ -]?3)\b", re.I)  # "Engineer III", "Tier 3": not entry level
+                    r"ii|iii|iv|tier[ -]?3)\b", re.I)  # "Engineer III", "Tier 3": not entry level
+TIER_1 = re.compile(r"\btier[ -]?1\b", re.I)
+TIER_2 = re.compile(r"\btier[ -]?2\b", re.I)
+# "Team Lead - Internship Program" runs the program. An architect does not: "Architect - Graduate Program" is junior.
+PROGRAM = re.compile(r"\b(student|intern|internship|graduate)s? program(s|me|mes)?\b", re.I)
+RUNS_PROGRAM = re.compile(r"\b(senior|sr|lead|leader|principal|staff|manager|head|director|vp)\b", re.I)
 
 # First match wins, so QA comes before the wider "engineer" words.
 CATEGORIES = [
     ("QA/Automation", re.compile(r"\bqa\b|quality|\btest|automation|verification|validation", re.I)),
     ("Support/NOC", re.compile(r"support|\bnoc\b|help ?desk|\bit\b|technician", re.I)),
     ("AI/Data", re.compile(r"\bai\b|\bml\b|machine learning|data|algorithm|computer vision|\bnlp\b", re.I)),
-    ("Backend/SW", re.compile(r"software|developer|backend|back-end|full[- ]?stack|engineer|devops|cloud|"
+    ("Backend/SW", re.compile(r"software|\bsw\b|developer|backend|back-end|front[- ]?end|full[- ]?stack|engineer|devops|cloud|"
                               r"programmer|firmware|embedded", re.I)),
 ]
 
@@ -56,15 +61,22 @@ COMPANY_NAMES = {"altair-semi": "Sony Semiconductor Israel", "wizinc": "Wiz", "p
                  "biocatch": "BioCatch", "thetaray": "ThetaRay", "inmanage": "InManage", "comm-it": "Comm-IT"}
 
 
+def is_senior(title):
+    """A Tier 2 role is senior, unless it is also Tier 1: "NOC Tier-1/Tier-2 Engineer"."""
+    return bool(SENIOR.search(title)) or bool(TIER_2.search(title) and not TIER_1.search(title))
+
+
 def suitable(title, location):
     """True for a tech role in Israel that a student or junior can apply to."""
     if not watch.ISRAEL.search(location or ""):
         return False
     if watch.OTHER_FIELD.search(title) or not watch.TECH.search(title):
         return False
+    if RUNS_PROGRAM.search(title):
+        title = PROGRAM.sub("", title)  # the program's name does not make the role junior
     if ENTRY.search(title):
         return True
-    return bool(ENTRY_TYPE.search(title)) and not SENIOR.search(title)
+    return bool(ENTRY_TYPE.search(title)) and not is_senior(title)
 
 
 def category(title):

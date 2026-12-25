@@ -36,9 +36,11 @@ COMEET = ["overwolf/B1.001", "superplay/28.003", "papayagaming/46.00B", "pazu/67
 JUNIOR = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]level)\b", re.I)
 TECH = re.compile(r"software|developer|automation|\bqa\b|quality assurance|test|verification|validation|data|"
                   r"\bai\b|machine learning|devops|\bnoc\b|support|\bit\b|cyber|security|integration|computer|"
-                  r"backend|full[- ]?stack|algorithm|cloud|solutions? architect|system|embedded|firmware|programmer", re.I)
+                  r"backend|full[- ]?stack|algorithm|cloud|solutions? architect|system|embedded|firmware|programmer|"
+                  r"\bsw\b|\bml\b|\bnlp\b|front[- ]?end|back[- ]end|help ?desk|"
+                  r"hardware|\bvlsi\b|\bchip\b|\basic\b|\bfpga\b|\bboard design", re.I)
 OTHER_FIELD = re.compile(r"\bphd\b|\bmba\b|legal|mechanical|chemical|material|industrial|practical engineer|"
-                         r"marketing|sales|supply chain|buyer|finance|account|\bhr\b|human resources|recruiter|\bcnc\b|\bplc\b", re.I)
+                         r"marketing|sales(?!force)|supply chain|buyer|finance|account|\bhr\b|human resources|recruiter|\bcnc\b|\bplc\b", re.I)
 ISRAEL = re.compile(r"israel|tel[ -]?aviv|herzl|petah|petach|ramat|ra.?anana|haifa|jerusalem|netanya|rehovot|"
                     r"be.?er.?sheva|yokne|hod hasharon|kfar saba|caesarea|kiryat|yavne|ness ziona|migdal",
                     re.I)  # no bare "IL": that is also Illinois

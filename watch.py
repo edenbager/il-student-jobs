@@ -32,13 +32,27 @@ COMEET = ["overwolf/B1.001", "superplay/28.003", "papayagaming/46.00B", "pazu/67
           "cognyte/f2.009", "infinidat/D6.003", "comm-it/76.008", "insightec/4A.004",
           "thetaray/72.00F", "inmanage/B7.006"]
 
-# Title rules. A role must sound junior AND technical, and must not be another field.
-JUNIOR = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]level)\b", re.I)
-TECH = re.compile(r"software|developer|automation|\bqa\b|quality assurance|test|verification|validation|data|"
-                  r"\bai\b|machine learning|devops|\bnoc\b|support|\bit\b|cyber|security|integration|computer|"
-                  r"backend|full[- ]?stack|algorithm|cloud|solutions? architect|system", re.I)
-OTHER_FIELD = re.compile(r"\bphd\b|\bmba\b|legal|mechanical|chemical|material|industrial|practical engineer|"
-                         r"marketing|sales|supply chain|buyer|finance|account|\bhr\b|human resources", re.I)
+# Title words. export_site.suitable() uses TECH and OTHER_FIELD: a role must be technical and not of another field.
+JUNIOR = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]level)\b", re.I)  # for comeet() below
+TECH = re.compile(
+    # software
+    r"software|\bsw\b|developer|programmer|web develop|back[- ]?end|front[- ]?end|full[- ]?stack|embedded|firmware|"
+    # testing
+    r"automation|\bqa\b|quality assurance|test|verification|validation|"
+    # data and AI
+    r"data|algorithm|\bai\b|\bml\b|\bnlp\b|machine learning|deep learning|\bbi analyst|"
+    # support, systems, cloud and security
+    r"support|help ?desk|\bnoc\b|\bsoc\b|\bit\b|computer|system|integration|\bnetwork(ing)? engineer|"
+    r"cloud|devops|\bsre\b|site reliability|solutions? architect|cyber|security|"
+    # hardware and chips
+    r"hardware|\bhw\b|\bchip\b|\bvlsi\b|\basic\b|\bfpga\b|\brtl\b|\bdft\b|\bdsp\b|"
+    r"\b(board|physical|logic|analog|circuit) design", re.I)
+OTHER_FIELD = re.compile(
+    # degrees and kinds of engineering
+    r"\bphd\b|\bmba\b|mechanical|chemical|material|industrial|practical engineer|\bcnc\b|\bplc\b|"
+    # office work
+    r"legal|marketing|sales(?!force)|supply chain|buyer|procurement|purchasing|finance|financial analyst|account|"
+    r"\bhr\b|human resources|recruiter|talent acquisition|\badministrative\b", re.I)
 ISRAEL = re.compile(r"israel|tel[ -]?aviv|herzl|petah|petach|ramat|ra.?anana|haifa|jerusalem|netanya|rehovot|"
                     r"be.?er.?sheva|yokne|hod hasharon|kfar saba|caesarea|kiryat|yavne|ness ziona|migdal",
                     re.I)  # no bare "IL": that is also Illinois
@@ -76,7 +90,8 @@ def described(text):
 
 
 # Each source yields the same shape: (company, title, location, link, function that returns the description).
-# The description is a function so it is downloaded only for a role that is new and wanted.
+# The description is a function, so nothing is downloaded for it until it is called. This site never calls it:
+# it filters by title only.
 
 def amazon():
     seen_links = set()

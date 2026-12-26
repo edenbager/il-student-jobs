@@ -22,18 +22,24 @@ KEEP_DAYS = 7  # how long the roles of a board that can't be read stay on the pa
 
 # A role is kept when its title says it is for students or juniors, or when it is an
 # entry-type role (QA, NOC, support, automation) that does not ask for a senior person.
-ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|entry[- ]level|entry)\b", re.I)
-ENTRY_TYPE = re.compile(r"\b(qa|noc|support|automation)\b", re.I)
-SENIOR = re.compile(r"\b(senior|sr|lead|leader|principal|staff|manager|head|director|architect|vp|"
-                    r"ii|iii|iv|tier ?[23])\b", re.I)  # "Engineer III", "Tier 3": not entry level
+ENTRY = re.compile(r"\b(student|intern|internship|junior|jr|graduate|grad|entry)\b", re.I)
+# "Interns" is here and not above: "Head of Students IT Programs" is not a role for a student.
+ENTRY_TYPE = re.compile(r"\b(qa|noc|support|automation|students|interns|graduates)\b", re.I)
+SENIOR = re.compile(r"\b(senior|sr|experienced|lead|leader|principal|staff|manager|head|director|architect|vp|"
+                    r"ii|iii|iv|tier[ -]?3)\b", re.I)  # "Engineer III", "Tier 3": not entry level
+TIER_1 = re.compile(r"\btier[ -]?1\b", re.I)
+TIER_2 = re.compile(r"\btier[ -]?2\b", re.I)
+# "Team Lead - Internship Program" runs the program. An architect does not: "Architect - Graduate Program" is junior.
+PROGRAM = re.compile(r"\b(student|intern|internship|graduate|grad)s? program(s|me|mes)?\b", re.I)
+RUNS_PROGRAM = re.compile(r"\b(senior|sr|lead|leader|principal|staff|manager|head|director|vp)\b", re.I)
 
 # First match wins, so QA comes before the wider "engineer" words.
 CATEGORIES = [
     ("QA/Automation", re.compile(r"\bqa\b|quality|\btest|automation|verification|validation", re.I)),
     ("Support/NOC", re.compile(r"support|\bnoc\b|help ?desk|\bit\b|technician", re.I)),
     ("AI/Data", re.compile(r"\bai\b|\bml\b|machine learning|data|algorithm|computer vision|\bnlp\b", re.I)),
-    ("Backend/SW", re.compile(r"software|developer|backend|back-end|full[- ]?stack|engineer|devops|cloud|"
-                              r"programmer|firmware|embedded", re.I)),
+    ("Backend/SW", re.compile(r"software|\bsw\b|developer|back[- ]?end|front[- ]?end|full[- ]?stack|engineer|devops|"
+                              r"cloud|programmer|firmware|embedded|\bsre\b|web develop", re.I)),
 ]
 
 CITIES = [
@@ -55,15 +61,22 @@ COMPANY_NAMES = {"altair-semi": "Sony Semiconductor Israel", "wizinc": "Wiz", "p
                  "biocatch": "BioCatch", "thetaray": "ThetaRay", "inmanage": "InManage", "comm-it": "Comm-IT"}
 
 
+def is_senior(title):
+    """A Tier 2 role is senior, unless it is also Tier 1: "NOC Tier-1/Tier-2 Engineer"."""
+    return bool(SENIOR.search(title)) or bool(TIER_2.search(title) and not TIER_1.search(title))
+
+
 def suitable(title, location):
     """True for a tech role in Israel that a student or junior can apply to."""
     if not watch.ISRAEL.search(location or ""):
         return False
     if watch.OTHER_FIELD.search(title) or not watch.TECH.search(title):
         return False
+    if RUNS_PROGRAM.search(title):
+        title = PROGRAM.sub("", title)  # the program's name does not make the role junior
     if ENTRY.search(title):
         return True
-    return bool(ENTRY_TYPE.search(title)) and not SENIOR.search(title)
+    return bool(ENTRY_TYPE.search(title)) and not is_senior(title)
 
 
 def category(title):
@@ -90,16 +103,23 @@ def company_name(board):
     return COMPANY_NAMES.get(board, board.replace("-", " ").title())
 
 
+def role_id(url):
+    """The url, without the title that Comeet writes into it: a renamed role is still the same role."""
+    return re.sub(r"(comeet\.com/jobs/[^/]+/[^/]+)/[^/]+/", r"\1/", url)
+
+
 def to_jobs(roles, previous, today):
-    """roles: (company, title, location, url) tuples. previous: {url: first_seen} from the last run.
+    """roles: (company, title, location, url) tuples. previous: {role_id: first_seen} from the last run.
     Returns the kept roles as dicts, newest first, one per url."""
     jobs = {}
     for company, title, location, url in roles:
+        if not all(isinstance(text, (str, type(None))) for text in (title, location, url)):
+            continue  # one posting with a number or a list as its title must not stop the whole scan
         title = (title or "").strip()
         if not url or url in jobs or not url.startswith(("https://", "http://")) or not suitable(title, location):
             continue
         jobs[url] = {"company": company_name(company), "title": title, "category": category(title),
-                     "city": city_of(title, location), "url": url, "first_seen": previous.get(url, today)}
+                     "city": city_of(title, location), "url": url, "first_seen": previous.get(role_id(url), today)}
     return newest_first(jobs.values())
 
 
@@ -173,9 +193,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     roles, failed, boards_total = live_roles() if args.live else fixture_roles(args.fixture)
+    if args.live and len(failed) == boards_total:
+        # Fail, so the run turns red. Otherwise the page would be empty after KEEP_DAYS days and nobody would know.
+        raise SystemExit(f"No job board could be read, {args.out} is unchanged. First error: {failed[0]}")
     now = datetime.datetime.now(datetime.timezone.utc)
     old = load_old(args.out)
-    first_seen = {j["url"]: j["first_seen"] for j in old.get("jobs", [])}  # a role keeps its first date
+    first_seen = {role_id(j["url"]): j["first_seen"] for j in old.get("jobs", [])}  # a role keeps its first date
     jobs = to_jobs(roles, first_seen, now.date().isoformat())
     kept, last_read = keep_unread(old, failed, now)
     read = {j["url"] for j in jobs}

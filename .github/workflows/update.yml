@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}  # the newest commit, also for a "Re-run" or a run that waited its turn
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,6 +28,7 @@ jobs:
         run: python -m unittest discover -p 'test_*.py' -v
 
       - name: Scan job boards
+        id: scan
         run: python export_site.py --live
 
       - name: Send Telegram alerts
@@ -35,11 +38,15 @@ jobs:
         if: env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != ''
         run: python notify.py
 
+      # Runs even when the Telegram step failed: the run turns red, and the page is still updated.
       - name: Commit updated data
+        if: ${{ !cancelled() && steps.scan.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
           git add docs/jobs.json
           if [ -f state/seen.json ]; then git add state/seen.json; fi
           git diff --cached --quiet || git commit -m "Update jobs $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase  # a PR may have been merged during the scan; a conflict stops here
+          python3 -m json.tool docs/jobs.json /dev/null  # never publish a broken file
           git push

@@ -1,6 +1,6 @@
 # il-student-jobs
 
-Student, intern and junior tech roles in Israel on one page, read straight from 71 company job boards (Workday, Greenhouse, Lever, Ashby, Comeet, Amazon, Plarium) several times a day. A static site on GitHub Pages plus a GitHub Actions job: no server, $0 a month.
+Student, intern and junior tech roles in Israel on one page, read straight from 71 company job boards (Workday, Greenhouse, Lever, Ashby, Comeet, Amazon, Plarium) about twice a day. A static site on GitHub Pages plus a GitHub Actions job: no server, $0 a month.
 
 ## How it works
 

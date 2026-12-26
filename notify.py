@@ -40,7 +40,8 @@ def new_jobs(jobs, seen):
 
 
 def message(job):
-    return (f"New: {job['title']}\n{job['company']} | {job['city']} | {job['category']}\n"
+    # Telegram refuses a message over 4,096 characters, and one refused message would hold up the ones behind it.
+    return (f"New: {job['title'][:300]}\n{job['company']} | {job['city']} | {job['category']}\n"
             f"Apply: {job['url']}")
 
 

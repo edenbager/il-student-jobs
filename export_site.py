@@ -113,6 +113,8 @@ def to_jobs(roles, previous, today):
     Returns the kept roles as dicts, newest first, one per url."""
     jobs = {}
     for company, title, location, url in roles:
+        if not all(isinstance(text, (str, type(None))) for text in (title, location, url)):
+            continue  # one posting with a number or a list as its title must not stop the whole scan
         title = (title or "").strip()
         if not url or url in jobs or not url.startswith(("https://", "http://")) or not suitable(title, location):
             continue

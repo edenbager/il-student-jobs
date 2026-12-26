@@ -1,11 +1,9 @@
 {
- "generated_at": "2026-12-26T04:32:24+00:00",
+ "generated_at": "2026-12-26T12:25:10+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "intel: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "marvell: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "hp: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "motorolasolutions: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "amat: CalledProcessError (curl: (22) The requested URL returned error: 429)",
@@ -13,13 +11,69 @@
   "broadcom: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "oligo: CalledProcessError (curl: (22) The requested URL returned error: 404)"
  ],
- "count": 45,
+ "count": 52,
  "jobs": [
+  {
+   "company": "VAST Data",
+   "title": "Software Engineer -New College Grad",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/software-engineer--new-college-grad/A8.D05",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "company": "VAST Data",
+   "title": "Software Engineer -New College Grad",
+   "category": "Backend/SW",
+   "city": "Haifa",
+   "url": "https://www.comeet.com/jobs/vastdata/43.001/software-engineer--new-college-grad/A8.D05-17.10C",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "company": "Marvell",
+   "title": "Physical Design Intern",
+   "category": "Other",
+   "city": "Yokneam",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Yokneam/Physical-Design-Intern_2604557",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "company": "Amazon",
+   "title": "SoC Power Analysis Student, Graviton Server",
+   "category": "Other",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10616374/soc-power-analysis-student-graviton-server",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "company": "Amazon",
+   "title": "Chip Design Student, Graviton Server",
+   "category": "Other",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10599709/chip-design-student-graviton-server",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "company": "Amazon",
+   "title": "Chip Design Student, Chip Design Student",
+   "category": "Other",
+   "city": "Haifa",
+   "url": "https://www.amazon.jobs/en/jobs/10478260/chip-design-student-chip-design-student",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "company": "Amazon",
+   "title": "Chip Design Student, Chip Design Student",
+   "category": "Other",
+   "city": "Tel Aviv",
+   "url": "https://www.amazon.jobs/en/jobs/10596368/chip-design-student-chip-design-student",
+   "first_seen": "2026-12-26"
+  },
   {
    "company": "Marvell",
    "title": "Design Verification- Intern",
    "category": "QA/Automation",
-   "city": "Israel",
+   "city": "Petah Tikva",
    "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/IL---Petah-Tikva/Design-Verification--Intern_2604486",
    "first_seen": "2026-12-24"
   },
@@ -27,7 +81,7 @@
    "company": "Marvell",
    "title": "Design Verification- Intern",
    "category": "QA/Automation",
-   "city": "Israel",
+   "city": "Petah Tikva",
    "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/Design-Verification--Intern_2604479",
    "first_seen": "2026-12-24"
   },
@@ -35,7 +89,7 @@
    "company": "Marvell",
    "title": "AI engineer intern",
    "category": "AI/Data",
-   "city": "Israel",
+   "city": "Petah Tikva",
    "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Petah-Tikva/AI-engineer-intern_2605266",
    "first_seen": "2026-12-24"
   },
@@ -375,9 +429,5 @@
    "url": "https://www.amazon.jobs/en/jobs/10592105/2027-software-dev-engineer-intern-haifa-israel",
    "first_seen": "2026-11-30"
   }
- ],
- "boards_last_read": {
-  "intel": "2026-12-25T13:02:09+00:00",
-  "marvell": "2026-12-25T13:02:09+00:00"
- }
+ ]
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T12:39:44+00:00",
+ "generated_at": "2026-12-27T21:52:50+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
@@ -13,8 +13,16 @@
   "broadcom: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "oligo: CalledProcessError (curl: (22) The requested URL returned error: 404)"
  ],
- "count": 57,
+ "count": 58,
  "jobs": [
+  {
+   "company": "Upwind",
+   "title": "Security Engineer (Entry-level)",
+   "category": "Backend/SW",
+   "city": "Tel Aviv",
+   "url": "https://www.comeet.com/jobs/upwind/49.004/security-engineer/37.77D",
+   "first_seen": "2026-12-27"
+  },
   {
    "company": "Upwind",
    "title": "Junior Software Engineer, Platforms",

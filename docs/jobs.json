@@ -1,9 +1,11 @@
 {
- "generated_at": "2026-12-30T04:53:19+00:00",
+ "generated_at": "2026-12-30T13:39:17+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "intel: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "marvell: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "hp: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "motorolasolutions: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "amat: CalledProcessError (curl: (22) The requested URL returned error: 429)",
@@ -11,7 +13,7 @@
   "broadcom: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "oligo: CalledProcessError (curl: (22) The requested URL returned error: 404)"
  ],
- "count": 56,
+ "count": 55,
  "jobs": [
   {
    "company": "Upwind",
@@ -366,14 +368,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "company": "DriveNets",
-   "title": "QA / E2E engineer",
-   "category": "QA/Automation",
-   "city": "Ra'anana",
-   "url": "https://www.comeet.com/jobs/drivenets/72.006/qa--e2e-engineer/2C.F69",
-   "first_seen": "2026-11-30"
-  },
-  {
    "company": "Comm-IT",
    "title": "NOC Analyst (Entry-level)",
    "category": "Support/NOC",
@@ -463,6 +457,8 @@
   }
  ],
  "boards_last_read": {
+  "intel": "2026-12-30T04:53:19+00:00",
+  "marvell": "2026-12-30T04:53:19+00:00",
   "hp": "2026-12-27T04:14:12+00:00",
   "amat": "2026-12-28T15:32:27+00:00"
  }

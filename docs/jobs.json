@@ -1,10 +1,12 @@
 {
- "generated_at": "2026-12-31T13:53:11+00:00",
+ "generated_at": "2026-12-31T23:08:54+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "intel: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "marvell: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "hp: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "motorolasolutions: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "amat: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "kla: CalledProcessError (curl: (22) The requested URL returned error: 429)",
@@ -455,7 +457,9 @@
   }
  ],
  "boards_last_read": {
+  "intel": "2026-12-31T13:53:11+00:00",
   "marvell": "2026-12-31T04:57:21+00:00",
+  "hp": "2026-12-31T13:53:11+00:00",
   "amat": "2026-12-31T04:57:21+00:00"
  }
 }

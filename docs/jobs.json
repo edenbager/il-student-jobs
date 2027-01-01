@@ -1,20 +1,25 @@
 {
- "generated_at": "2027-01-01T05:18:44+00:00",
+ "generated_at": "2027-01-01T14:29:41+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "intel: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "marvell: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "hp: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "motorolasolutions: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "amat: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "kla: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "broadcom: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "oligo: CalledProcessError (curl: (22) The requested URL returned error: 404)"
  ],
- "count": 55,
+ "count": 56,
  "jobs": [
+  {
+   "company": "Motorolasolutions",
+   "title": "QA Automation Test Engineer",
+   "category": "QA/Automation",
+   "city": "Tel Aviv",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Tel-Aviv-Israel-ZIL87/QA-Engineer_R62424",
+   "first_seen": "2027-01-01"
+  },
   {
    "company": "Upwind",
    "title": "Security Engineer (Entry-level)",
@@ -458,7 +463,6 @@
  ],
  "boards_last_read": {
   "intel": "2026-12-31T13:53:11+00:00",
-  "marvell": "2026-12-31T04:57:21+00:00",
   "hp": "2026-12-31T13:53:11+00:00",
   "amat": "2026-12-31T04:57:21+00:00"
  }

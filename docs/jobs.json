@@ -1,16 +1,15 @@
 {
- "generated_at": "2027-01-01T14:29:41+00:00",
+ "generated_at": "2027-01-01T23:15:37+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "intel: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "hp: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "amat: CalledProcessError (curl: (22) The requested URL returned error: 429)",
-  "kla: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "marvell: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "motorolasolutions: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "broadcom: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "oligo: CalledProcessError (curl: (22) The requested URL returned error: 404)"
  ],
- "count": 56,
+ "count": 58,
  "jobs": [
   {
    "company": "Motorolasolutions",
@@ -18,6 +17,22 @@
    "category": "QA/Automation",
    "city": "Tel Aviv",
    "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Tel-Aviv-Israel-ZIL87/QA-Engineer_R62424",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "company": "KLA",
+   "title": "Customer Support Engineer",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://kla.wd1.myworkdayjobs.com/Search/job/Kiryat-Gat-Israel/Customer-Support-Engineer_2644139-1",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "company": "KLA",
+   "title": "Customer Support Engineer",
+   "category": "Support/NOC",
+   "city": "Kiryat Gat",
+   "url": "https://kla.wd1.myworkdayjobs.com/Search/job/Kiryat-Gat-Israel/Customer-Support-Engineer_2640182-1",
    "first_seen": "2027-01-01"
   },
   {
@@ -462,8 +477,8 @@
   }
  ],
  "boards_last_read": {
-  "intel": "2026-12-31T13:53:11+00:00",
-  "hp": "2026-12-31T13:53:11+00:00",
-  "amat": "2026-12-31T04:57:21+00:00"
+  "marvell": "2027-01-01T14:29:41+00:00",
+  "motorolasolutions": "2027-01-01T14:29:41+00:00",
+  "broadcom": "2027-01-01T14:29:41+00:00"
  }
 }

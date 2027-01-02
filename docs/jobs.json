@@ -1,11 +1,15 @@
 {
- "generated_at": "2027-01-01T23:15:37+00:00",
+ "generated_at": "2027-01-02T04:48:33+00:00",
  "source": "live",
  "boards_total": 71,
  "boards_failed": [
   "nvidia: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "intel: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "marvell: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "hp: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "motorolasolutions: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "amat: CalledProcessError (curl: (22) The requested URL returned error: 429)",
+  "kla: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "broadcom: CalledProcessError (curl: (22) The requested URL returned error: 429)",
   "oligo: CalledProcessError (curl: (22) The requested URL returned error: 404)"
  ],
@@ -477,8 +481,12 @@
   }
  ],
  "boards_last_read": {
+  "intel": "2027-01-01T23:15:37+00:00",
   "marvell": "2027-01-01T14:29:41+00:00",
+  "hp": "2027-01-01T23:15:37+00:00",
   "motorolasolutions": "2027-01-01T14:29:41+00:00",
+  "amat": "2027-01-01T23:15:37+00:00",
+  "kla": "2027-01-01T23:15:37+00:00",
   "broadcom": "2027-01-01T14:29:41+00:00"
  }
 }
